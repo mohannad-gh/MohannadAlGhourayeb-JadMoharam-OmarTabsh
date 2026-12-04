@@ -1,0 +1,6 @@
+# Coverage settings (Omar Tabsh, Sprint II): build scripts are not service code
+[run]
+omit =
+    */build.py
+    */.pybuilder/*
+    */target/*

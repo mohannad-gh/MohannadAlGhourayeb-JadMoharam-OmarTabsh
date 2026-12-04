@@ -1,0 +1,29 @@
+C:\Users\User\omar435\services\audit_logging> make test
+cd ../.. && python -m pytest tests/test_audit_logging.py tests/omar_sprint2/test_audit_logging_sprint2.py -p no:cacheprovider --cov=services.audit_logging --cov-report=term-missing --junitxml=services/audit_logging/pytest-report.xml
+=============================================================== test session starts ===============================================================
+platform win32 -- Python 3.12.10, pytest-8.3.4, pluggy-1.7.0
+rootdir: C:\Users\User\omar435
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 39 items
+
+tests\test_audit_logging.py ..............                                                                                                   [ 35%]
+tests\omar_sprint2\test_audit_logging_sprint2.py .........................                                                                   [100%]
+
+------------------------------- generated xml file: C:\Users\User\omar435\services\audit_logging\pytest-report.xml --------------------------------
+================================================================= tests coverage ==================================================================
+________________________________________________ coverage: platform win32, python 3.12.10-final-0 _________________________________________________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+services\audit_logging\__init__.py         0      0   100%
+services\audit_logging\app.py             30      1    97%   52
+services\audit_logging\build.py           36     36     0%   9-54
+services\audit_logging\metrics.py         45      0   100%
+services\audit_logging\models.py         111     10    91%   24, 44, 65, 86, 118, 126, 132-133, 138-139
+services\audit_logging\repository.py      70      0   100%
+services\audit_logging\routes.py          84      3    96%   103, 128-129
+--------------------------------------------------------------------
+TOTAL                                    376     50    87%
+=============================================================== 39 passed in 6.90s ================================================================
+[exit code 0]

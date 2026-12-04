@@ -15,6 +15,7 @@ name: omar-sprint2-demo
 x-secret-env: &secret-env
   JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
   SERVICE_API_KEY_FILE: /run/secrets/service_api_key
+  ACCESS_LOG: "1"          # one log line per request (no headers or query strings)
 
 services:
   audit-logging:
