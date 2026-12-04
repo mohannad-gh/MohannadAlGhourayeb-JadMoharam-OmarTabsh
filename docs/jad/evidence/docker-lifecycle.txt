@@ -1,0 +1,63 @@
+CONTAINER                            REPOSITORY                         TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+jad-s2-local-dec04-audit-1           jad-s2-local-dec04-audit           latest              linux/amd64         be3b8ce7aeb6        204MB               4 minutes ago
+jad-s2-local-dec04-incidents-1       jad-s2-local-dec04-incidents       latest              linux/amd64         7f49db852a36        204MB               4 minutes ago
+jad-s2-local-dec04-notifications-1   jad-s2-local-dec04-notifications   latest              linux/amd64         f71820c7278f        204MB               4 minutes ago
+jad-s2-local-dec04-playbooks-1       jad-s2-local-dec04-playbooks       latest              linux/amd64         df742138f0ab        204MB               4 minutes ago
+jad-s2-local-dec04-seed-1            jad-s2-local-dec04-seed            latest              linux/amd64         046dca699162        204MB               4 minutes ago
+NAME                                 IMAGE                              COMMAND                  SERVICE         CREATED         STATUS                     PORTS
+jad-s2-local-dec04-audit-1           jad-s2-local-dec04-audit           "waitress-serve --li…"   audit           4 minutes ago   Up 4 minutes               
+jad-s2-local-dec04-incidents-1       jad-s2-local-dec04-incidents       "waitress-serve --li…"   incidents       4 minutes ago   Up 4 minutes               127.0.0.1:18503->5003/tcp
+jad-s2-local-dec04-notifications-1   jad-s2-local-dec04-notifications   "waitress-serve --li…"   notifications   4 minutes ago   Up 4 minutes               127.0.0.1:18508->5008/tcp
+jad-s2-local-dec04-playbooks-1       jad-s2-local-dec04-playbooks       "waitress-serve --li…"   playbooks       4 minutes ago   Up 4 minutes               127.0.0.1:18509->5009/tcp
+jad-s2-local-dec04-seed-1            jad-s2-local-dec04-seed            "python -m scripts.s…"   seed            4 minutes ago   Exited (0) 4 minutes ago   
+playbooks-1  | INFO:waitress:Serving on http://0.0.0.0:5009
+incidents-1  | INFO:waitress:Serving on http://0.0.0.0:5003
+notifications-1  | INFO:waitress:Serving on http://0.0.0.0:5008
+jad-s2-local-dec04-notifications-1
+jad-s2-local-dec04-playbooks-1
+jad-s2-local-dec04-incidents-1
+jad-s2-local-dec04-audit-1
+
+jad-s2-local-dec04_jad-data local
+ Container jad-s2-local-dec04-incidents-1 Stopping 
+ Container jad-s2-local-dec04-incidents-1 Stopped 
+NAME                             IMAGE                          COMMAND                  SERVICE     CREATED         STATUS                                PORTS
+jad-s2-local-dec04-incidents-1   jad-s2-local-dec04-incidents   "waitress-serve --li…"   incidents   4 minutes ago   Exited (137) Less than a second ago   
+ Container jad-s2-local-dec04-seed-1 Starting 
+ Container jad-s2-local-dec04-seed-1 Started 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-incidents-1 Starting 
+ Container jad-s2-local-dec04-incidents-1 Started 
+NAME                             IMAGE                          COMMAND                  SERVICE     CREATED         STATUS                  PORTS
+jad-s2-local-dec04-incidents-1   jad-s2-local-dec04-incidents   "waitress-serve --li…"   incidents   4 minutes ago   Up Less than a second   127.0.0.1:18503->5003/tcp
+ Container jad-s2-local-dec04-notifications-1 Stopping 
+ Container jad-s2-local-dec04-notifications-1 Stopped 
+NAME                                 IMAGE                              COMMAND                  SERVICE         CREATED         STATUS                                PORTS
+jad-s2-local-dec04-notifications-1   jad-s2-local-dec04-notifications   "waitress-serve --li…"   notifications   4 minutes ago   Exited (137) Less than a second ago   
+ Container jad-s2-local-dec04-seed-1 Starting 
+ Container jad-s2-local-dec04-seed-1 Started 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-notifications-1 Starting 
+ Container jad-s2-local-dec04-notifications-1 Started 
+NAME                                 IMAGE                              COMMAND                  SERVICE         CREATED         STATUS                  PORTS
+jad-s2-local-dec04-notifications-1   jad-s2-local-dec04-notifications   "waitress-serve --li…"   notifications   4 minutes ago   Up Less than a second   127.0.0.1:18508->5008/tcp
+ Container jad-s2-local-dec04-playbooks-1 Stopping 
+ Container jad-s2-local-dec04-playbooks-1 Stopped 
+NAME                             IMAGE                          COMMAND                  SERVICE     CREATED         STATUS                                PORTS
+jad-s2-local-dec04-playbooks-1   jad-s2-local-dec04-playbooks   "waitress-serve --li…"   playbooks   4 minutes ago   Exited (137) Less than a second ago   
+ Container jad-s2-local-dec04-seed-1 Starting 
+ Container jad-s2-local-dec04-seed-1 Started 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-seed-1 Waiting 
+ Container jad-s2-local-dec04-seed-1 Exited 
+ Container jad-s2-local-dec04-playbooks-1 Starting 
+ Container jad-s2-local-dec04-playbooks-1 Started 
+NAME                             IMAGE                          COMMAND                  SERVICE     CREATED         STATUS                  PORTS
+jad-s2-local-dec04-playbooks-1   jad-s2-local-dec04-playbooks   "waitress-serve --li…"   playbooks   5 minutes ago   Up Less than a second   127.0.0.1:18509->5009/tcp

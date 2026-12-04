@@ -1,0 +1,38 @@
+name: jad-sprint-ii
+x-settings: &settings
+  DATABASE_PATH: /data/jad.sqlite
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+  SERVICE_API_KEY: ${SERVICE_API_KEY:?Set SERVICE_API_KEY}
+  LOGS_SERVICE_URL: http://audit:5005
+  NOTIFICATIONS_SERVICE_URL: http://notifications:5008
+x-runtime: &runtime
+  environment: *settings
+  volumes: [jad-data:/data]
+  networks: [jad-backend]
+services:
+  seed:
+    <<: *runtime
+    build: {context: ., dockerfile: scripts/jad_fixture.Dockerfile}
+    command: [python, -m, scripts.seed_jad_demo, --database, /data/jad.sqlite]
+  audit:
+    <<: *runtime
+    build: {context: ., dockerfile: scripts/jad_fixture.Dockerfile}
+    command: [waitress-serve, "--listen=0.0.0.0:5005", --call, "services.audit_logging.app:create_app"]
+    depends_on: {seed: {condition: service_completed_successfully}}
+  incidents:
+    <<: *runtime
+    build: {context: ., dockerfile: services/incidents/Dockerfile}
+    ports: ["127.0.0.1:${INCIDENTS_PORT:-5003}:5003"]
+    depends_on: {seed: {condition: service_completed_successfully}, audit: {condition: service_started}}
+  notifications:
+    <<: *runtime
+    build: {context: ., dockerfile: services/notifications/Dockerfile}
+    ports: ["127.0.0.1:${NOTIFICATIONS_PORT:-5008}:5008"]
+    depends_on: {seed: {condition: service_completed_successfully}, audit: {condition: service_started}}
+  playbooks:
+    <<: *runtime
+    build: {context: ., dockerfile: services/playbooks/Dockerfile}
+    ports: ["127.0.0.1:${PLAYBOOKS_PORT:-5009}:5009"]
+    depends_on: {seed: {condition: service_completed_successfully}, audit: {condition: service_started}}
+networks: {jad-backend: {}}
+volumes: {jad-data: {}}

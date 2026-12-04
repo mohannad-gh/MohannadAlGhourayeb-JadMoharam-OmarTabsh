@@ -1,0 +1,431 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+Jad Moharam Sprint II
+
+Folder incidents
+Sub-folder incidents 400
+
+  POST http://127.0.0.1:18503/incidents [400 BAD REQUEST, 230 B, 13 ms]
+  Pass  incidents 400 returns 400
+  -
+  | 'EVIDENCE {"case":"incidents 400","method":"POST","url
+  | ":"http://127.0.0.1:18503/incidents","input":"{}","cod
+  | e":400,"body":{"status":"error","message":"A nonempty 
+  | JSON object is required"}}'
+  -
+
+Sub-folder incidents 401
+
+  GET http://127.0.0.1:18503/incidents/999999 [401 UNAUTHORIZED, 275 B, 15 ms]
+  Pass  incidents 401 returns 401
+  -
+  | `EVIDENCE {"case":"incidents 401","method":"GET","url"
+  | :"http://127.0.0.1:18503/incidents/999999","input":nul
+  | l,"code":401,"body":{"status":"error","message":"Missi
+  | ng authentication token. Send the header 'Authorizatio
+  | n: Bearer <token>'"}}`
+  -
+
+Sub-folder incidents 403
+
+  POST http://127.0.0.1:18503/incidents [403 FORBIDDEN, 249 B, 8 ms]
+  Pass  incidents 403 returns 403
+  -
+  | 'EVIDENCE {"case":"incidents 403","method":"POST","url
+  | ":"http://127.0.0.1:18503/incidents","input":"{}","cod
+  | e":403,"body":{"status":"error","message":"User does n
+  | ot have permission to perform this operation"}}'
+  -
+
+Sub-folder incidents 404
+
+  GET http://127.0.0.1:18503/incidents/999999 [404 NOT FOUND, 212 B, 3 ms]
+  Pass  incidents 404 returns 404
+  -
+  | 'EVIDENCE {"case":"incidents 404","method":"GET","url"
+  | :"http://127.0.0.1:18503/incidents/999999","input":nul
+  | l,"code":404,"body":{"status":"error","message":"Incid
+  | ent not found"}}'
+  -
+
+Sub-folder incidents 500
+
+  GET http://127.0.0.1:51921/incidents/999999 [500 INTERNAL SERVER ERROR, 267 B, 5 ms]
+  Pass  incidents 500 returns 500
+  -
+  | 'EVIDENCE {"case":"incidents 500","method":"GET","url"
+  | :"http://127.0.0.1:51921/incidents/999999","input":nul
+  | l,"code":500,"body":{"status":"error","message":"Inter
+  | nal server error"}}'
+  -
+
+Sub-folder incidents 503
+
+  GET http://127.0.0.1:51922/incidents/999999 [503 SERVICE UNAVAILABLE, 307 B, 3 ms]
+  Pass  incidents 503 returns 503
+  -
+  | 'EVIDENCE {"case":"incidents 503","method":"GET","url"
+  | :"http://127.0.0.1:51922/incidents/999999","input":nul
+  | l,"code":503,"body":{"status":"error","message":"Datab
+  | ase dependency unavailable; retry when service is rest
+  | ored"}}'
+  -
+
+Folder notifications
+Sub-folder notifications 400
+
+  POST http://127.0.0.1:18508/notifications [400 BAD REQUEST, 230 B, 4 ms]
+  Pass  notifications 400 returns 400
+  -
+  | 'EVIDENCE {"case":"notifications 400","method":"POST",
+  | "url":"http://127.0.0.1:18508/notifications","input":"
+  | {}","code":400,"body":{"status":"error","message":"A n
+  | onempty JSON object is required"}}'
+  -
+
+Sub-folder notifications 401
+
+  GET http://127.0.0.1:18508/notifications/999999 [401 UNAUTHORIZED, 275 B, 9 ms]
+  Pass  notifications 401 returns 401
+  -
+  | `EVIDENCE {"case":"notifications 401","method":"GET","
+  | url":"http://127.0.0.1:18508/notifications/999999","in
+  | put":null,"code":401,"body":{"status":"error","message
+  | ":"Missing authentication token. Send the header 'Auth
+  | orization: Bearer <token>'"}}`
+  -
+
+Sub-folder notifications 403
+
+  POST http://127.0.0.1:18508/notifications [403 FORBIDDEN, 249 B, 7 ms]
+  Pass  notifications 403 returns 403
+  -
+  | 'EVIDENCE {"case":"notifications 403","method":"POST",
+  | "url":"http://127.0.0.1:18508/notifications","input":"
+  | {}","code":403,"body":{"status":"error","message":"Use
+  | r does not have permission to perform this operation"}
+  | }'
+  -
+
+Sub-folder notifications 404
+
+  GET http://127.0.0.1:18508/notifications/999999 [404 NOT FOUND, 216 B, 3 ms]
+  Pass  notifications 404 returns 404
+  -
+  | 'EVIDENCE {"case":"notifications 404","method":"GET","
+  | url":"http://127.0.0.1:18508/notifications/999999","in
+  | put":null,"code":404,"body":{"status":"error","message
+  | ":"Notification not found"}}'
+  -
+
+Sub-folder notifications 500
+
+  GET http://127.0.0.1:51923/notifications/999999 [500 INTERNAL SERVER ERROR, 267 B, 4 ms]
+  Pass  notifications 500 returns 500
+  -
+  | 'EVIDENCE {"case":"notifications 500","method":"GET","
+  | url":"http://127.0.0.1:51923/notifications/999999","in
+  | put":null,"code":500,"body":{"status":"error","message
+  | ":"Internal server error"}}'
+  -
+
+Sub-folder notifications 503
+
+  GET http://127.0.0.1:51924/notifications/999999 [503 SERVICE UNAVAILABLE, 307 B, 4 ms]
+  Pass  notifications 503 returns 503
+  -
+  | 'EVIDENCE {"case":"notifications 503","method":"GET","
+  | url":"http://127.0.0.1:51924/notifications/999999","in
+  | put":null,"code":503,"body":{"status":"error","message
+  | ":"Database dependency unavailable; retry when service
+  |  is restored"}}'
+  -
+
+Folder playbooks
+Sub-folder playbooks 400
+
+  POST http://127.0.0.1:18509/playbooks [400 BAD REQUEST, 230 B, 4 ms]
+  Pass  playbooks 400 returns 400
+  -
+  | 'EVIDENCE {"case":"playbooks 400","method":"POST","url
+  | ":"http://127.0.0.1:18509/playbooks","input":"{}","cod
+  | e":400,"body":{"status":"error","message":"A nonempty 
+  | JSON object is required"}}'
+  -
+
+Sub-folder playbooks 401
+
+  GET http://127.0.0.1:18509/playbooks/999999 [401 UNAUTHORIZED, 275 B, 10 ms]
+  Pass  playbooks 401 returns 401
+  -
+  | `EVIDENCE {"case":"playbooks 401","method":"GET","url"
+  | :"http://127.0.0.1:18509/playbooks/999999","input":nul
+  | l,"code":401,"body":{"status":"error","message":"Missi
+  | ng authentication token. Send the header 'Authorizatio
+  | n: Bearer <token>'"}}`
+  -
+
+Sub-folder playbooks 403
+
+  POST http://127.0.0.1:18509/playbooks [403 FORBIDDEN, 249 B, 7 ms]
+  Pass  playbooks 403 returns 403
+  -
+  | 'EVIDENCE {"case":"playbooks 403","method":"POST","url
+  | ":"http://127.0.0.1:18509/playbooks","input":"{}","cod
+  | e":403,"body":{"status":"error","message":"User does n
+  | ot have permission to perform this operation"}}'
+  -
+
+Sub-folder playbooks 404
+
+  GET http://127.0.0.1:18509/playbooks/999999 [404 NOT FOUND, 212 B, 3 ms]
+  Pass  playbooks 404 returns 404
+  -
+  | 'EVIDENCE {"case":"playbooks 404","method":"GET","url"
+  | :"http://127.0.0.1:18509/playbooks/999999","input":nul
+  | l,"code":404,"body":{"status":"error","message":"Playb
+  | ook not found"}}'
+  -
+
+Sub-folder playbooks 500
+
+  GET http://127.0.0.1:51925/playbooks/999999 [500 INTERNAL SERVER ERROR, 267 B, 5 ms]
+  Pass  playbooks 500 returns 500
+  -
+  | 'EVIDENCE {"case":"playbooks 500","method":"GET","url"
+  | :"http://127.0.0.1:51925/playbooks/999999","input":nul
+  | l,"code":500,"body":{"status":"error","message":"Inter
+  | nal server error"}}'
+  -
+
+Sub-folder playbooks 503
+
+  GET http://127.0.0.1:51926/playbooks/999999 [503 SERVICE UNAVAILABLE, 307 B, 3 ms]
+  Pass  playbooks 503 returns 503
+  -
+  | 'EVIDENCE {"case":"playbooks 503","method":"GET","url"
+  | :"http://127.0.0.1:51926/playbooks/999999","input":nul
+  | l,"code":503,"body":{"status":"error","message":"Datab
+  | ase dependency unavailable; retry when service is rest
+  | ored"}}'
+  -
+
+Folder Enhancements
+Sub-folder Create sample incident
+
+  POST http://127.0.0.1:18503/incidents [201 CREATED, 484 B, 21 ms]
+  Pass  Create sample incident returns 201
+  -
+  | 'EVIDENCE {"case":"Create sample incident","method":"P
+  | OST","url":"http://127.0.0.1:18503/incidents","input":
+  | "{\\"title\\":\\"Suspicious email\\",\\"description\\"
+  | :\\"Training fixture\\",\\"category\\":\\"Phishing\\",
+  | \\"severity\\":\\"High\\",\\"asset_id\\":1}","code":20
+  | 1,"body":{"status":"success","message":"Incident creat
+  | ed","warnings":[],"data":{"incident_id":4,"title":"Sus
+  | picious email","description":"Training fixture","categ
+  | ory":"Phishing","severity":"High","reporter_id":1,"ass
+  | et_id":1,"assigned_analyst_id":null,"status":"Open","c
+  | reated_at":"2026-12-04T17:19:23.297873Z","resolved_at"
+  | :null}}}'
+  -
+
+Sub-folder Severity and status counts
+
+  GET http://127.0.0.1:18503/incidents/analytics [200 OK, 241 B, 2 ms]
+  Pass  Severity and status counts returns 200
+  -
+  | 'EVIDENCE {"case":"Severity and status counts","method
+  | ":"GET","url":"http://127.0.0.1:18503/incidents/analyt
+  | ics","input":null,"code":200,"body":{"status":"success
+  | ","count":4,"data":[{"severity":"High","status":"Open"
+  | ,"count":4}]}}'
+  -
+  Pass  High and Open group exists
+
+Sub-folder Create first alert
+
+  POST http://127.0.0.1:18508/notifications [201 CREATED, 438 B, 17 ms]
+  Pass  Create first alert returns 201
+  -
+  | 'EVIDENCE {"case":"Create first alert","method":"POST"
+  | ,"url":"http://127.0.0.1:18508/notifications","input":
+  | "{\\"user_id\\":3,\\"title\\":\\"First alert\\",\\"mes
+  | sage\\":\\"Review incident\\",\\"type\\":\\"Security A
+  | lert\\",\\"severity\\":\\"High\\"}","code":201,"body":
+  | {"status":"success","message":"Notification created","
+  | warnings":[],"data":{"notification_id":7,"user_id":3,"
+  | title":"First alert","message":"Review incident","type
+  | ":"Security Alert","severity":"High","status":"Unread"
+  | ,"created_at":"2026-12-04T17:19:23.500613Z","read_at":
+  | null}}}'
+  -
+
+Sub-folder Create second alert
+
+  POST http://127.0.0.1:18508/notifications [201 CREATED, 433 B, 20 ms]
+  Pass  Create second alert returns 201
+  -
+  | 'EVIDENCE {"case":"Create second alert","method":"POST
+  | ","url":"http://127.0.0.1:18508/notifications","input"
+  | :"{\\"user_id\\":3,\\"title\\":\\"Second alert\\",\\"m
+  | essage\\":\\"Follow up\\",\\"type\\":\\"Security Alert
+  | \\",\\"severity\\":\\"High\\"}","code":201,"body":{"st
+  | atus":"success","message":"Notification created","warn
+  | ings":[],"data":{"notification_id":8,"user_id":3,"titl
+  | e":"Second alert","message":"Follow up","type":"Securi
+  | ty Alert","severity":"High","status":"Unread","created
+  | _at":"2026-12-04T17:19:23.611549Z","read_at":null}}}'
+  -
+
+Sub-folder Legacy inbox
+
+  GET http://127.0.0.1:18508/notifications/user/3 [200 OK, 1.79 KB, 2 ms]
+  Pass  Legacy inbox returns 200
+  -
+  | 'EVIDENCE {"case":"Legacy inbox","method":"GET","url":
+  | "http://127.0.0.1:18508/notifications/user/3","input":
+  | null,"code":200,"body":{"status":"success","message":"
+  | Notifications retrieved","count":8,"data":[{"notificat
+  | ion_id":8,"user_id":3,"title":"Second alert","message"
+  | :"Follow up","type":"Security Alert","severity":"High"
+  | ,"status":"Unread","created_at":"2026-12-04T17:19:23.6
+  | 11549Z","read_at":null},{"notification_id":7,"user_id"
+  | :3,"title":"First alert","message":"Review incident","
+  | type":"Security Alert","severity":"High","status":"Unr
+  | ead","created_at":"2026-12-04T17:19:23.500613Z","read_
+  | at":null},{"notification_id":6,"user_id":3,"title":"Se
+  | cond alert","message":"Follow up","type":"Security Ale
+  | rt","severity":"High","status":"Unread","created_at":"
+  | 2026-12-04T17:16:48.022275Z","read_at":null},{"notific
+  | ation_id":5,"user_id":3,"title":"First alert","message
+  | ":"Review incident","type":"Security Alert","severity"
+  | :"High","status":"Unread","created_at":"2026-12-04T17:
+  | 16:47.912604Z","read_at":null},{"notification_id":4,"u
+  | ser_id":3,"title":"Second alert","message":"Follow up"
+  | ,"type":"Security Alert","severity":"High","status":"U
+  | nread","created_at":"2026-12-04T17:15:42.070794Z","rea
+  | d_at":null},{"notification_id":3,"user_id":3,"title":"
+  | First alert","message":"Review incident","type":"Secur
+  | ity Alert","severity":"High","status":"Unread","create
+  | d_at":"2026-12-04T17:15:41.977087Z","read_at":null},{"
+  | notification_id":2,"user_id":3,"title":"Second alert",
+  | "message":"Follow up","type":"Security Alert","severit
+  | y":"High","status":"Unread","created_at":"2026-12-04T1
+  | 7:14:57.658281Z","read_at":null},{"notification_id":1,
+  | "user_id":3,"title":"First alert","message":"Review in
+  | cident","type":"Security Alert","severity":"High","sta
+  | tus":"Unread","created_at":"2026-12-04T17:14:57.547789
+  | Z","read_at":null}]}}'
+  -
+
+Sub-folder Version 2 first page
+
+  GET http://127.0.0.1:18508/v2/notifications/user/3?limit=1 [200 OK, 409 B, 2 ms]
+  Pass  Version 2 first page returns 200
+  -
+  | 'EVIDENCE {"case":"Version 2 first page","method":"GET
+  | ","url":"http://127.0.0.1:18508/v2/notifications/user/
+  | 3?limit=1","input":null,"code":200,"body":{"status":"s
+  | uccess","count":1,"next_before":8,"data":[{"notificati
+  | on_id":8,"user_id":3,"title":"Second alert","message":
+  | "Follow up","type":"Security Alert","severity":"High",
+  | "status":"Unread","created_at":"2026-12-04T17:19:23.61
+  | 1549Z","read_at":null}]}}'
+  -
+  Pass  One item and next cursor
+
+Sub-folder Version 2 next page
+
+  GET http://127.0.0.1:18508/v2/notifications/user/3?limit=1&before=8 [200 OK, 414 B, 2 ms]
+  Pass  Version 2 next page returns 200
+  -
+  | 'EVIDENCE {"case":"Version 2 next page","method":"GET"
+  | ,"url":"http://127.0.0.1:18508/v2/notifications/user/3
+  | ?limit=1&before=8","input":null,"code":200,"body":{"st
+  | atus":"success","count":1,"next_before":7,"data":[{"no
+  | tification_id":7,"user_id":3,"title":"First alert","me
+  | ssage":"Review incident","type":"Security Alert","seve
+  | rity":"High","status":"Unread","created_at":"2026-12-0
+  | 4T17:19:23.500613Z","read_at":null}]}}'
+  -
+  Pass  Older alert
+
+Sub-folder Create matching playbook
+
+  POST http://127.0.0.1:18509/playbooks [201 CREATED, 433 B, 19 ms]
+  Pass  Create matching playbook returns 201
+  -
+  | 'EVIDENCE {"case":"Create matching playbook","method":
+  | "POST","url":"http://127.0.0.1:18509/playbooks","input
+  | ":"{\\"name\\":\\"Phishing response b412391962\\",\\"d
+  | escription\\":\\"Triage reported email\\",\\"incident_
+  | category\\":\\"Phishing\\",\\"severity\\":\\"High\\"}"
+  | ,"code":201,"body":{"status":"success","message":"Play
+  | book created","warnings":[],"data":{"playbook_id":4,"n
+  | ame":"Phishing response b412391962","description":"Tri
+  | age reported email","incident_category":"Phishing","se
+  | verity":"High","created_by":1,"created_at":"2026-12-04
+  | T17:19:23.999513Z"}}}'
+  -
+
+Sub-folder Recommend exact matches
+
+  GET http://127.0.0.1:18509/playbooks/recommendations/4 [200 OK, 468 B, 2 ms]
+  Pass  Recommend exact matches returns 200
+  -
+  | 'EVIDENCE {"case":"Recommend exact matches","method":"
+  | GET","url":"http://127.0.0.1:18509/playbooks/recommend
+  | ations/4","input":null,"code":200,"body":{"status":"su
+  | ccess","message":"Exact category and severity matches"
+  | ,"count":4,"data":[{"playbook_id":1,"name":"Phishing r
+  | esponse d095d6a4e2"},{"playbook_id":2,"name":"Phishing
+  |  response fd2fa47e05"},{"playbook_id":3,"name":"Phishi
+  | ng response 2d900bf21a"},{"playbook_id":4,"name":"Phis
+  | hing response b412391962"}]}}'
+  -
+  Pass  Created playbook is recommended
+
+Sub-folder Employee recommendation denied
+
+  GET http://127.0.0.1:18509/playbooks/recommendations/4 [403 FORBIDDEN, 249 B, 7 ms]
+  Pass  Employee recommendation denied returns 403
+  -
+  | 'EVIDENCE {"case":"Employee recommendation denied","me
+  | thod":"GET","url":"http://127.0.0.1:18509/playbooks/re
+  | commendations/4","input":null,"code":403,"body":{"stat
+  | us":"error","message":"User does not have permission t
+  | o perform this operation"}}'
+  -
+Generating run report [json]...
+Saving run report [json]...
+Generating run report [html]...
+Saving run report [html]...
+Report created successfully! Saved to: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\work\postman-private.html
+Report created successfully! Saved to: C:\Users\Jadmo\AppData\Local\Temp\tmpdcer1okz\run.json
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                28 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                28 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                32 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 2.6 s                                       |
+-------------------------------------------------------------------
+| total data received: 5.07 KB (approx)                           |
+-------------------------------------------------------------------
+| average response time: 7 ms [min: 2 ms, max: 21 ms, s.d.: 5 ms] |
+-------------------------------------------------------------------
+Postman credentials are required for publishing run details to Postman cloud.
+Please specify it by using the `postman login` command

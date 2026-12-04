@@ -1,0 +1,48 @@
+Using development secrets. Create a .env file (see .env.example).
+Windows-11-10.0.26300-SP0 3.12.14 SQLite 3.53.1
+GET /incidents | 5000 incidents returned per request | 5 batches x 5 requests, after 2 warmups
+         6058 function calls (6021 primitive calls) in 0.082 seconds
+
+   Ordered by: cumulative time
+   List reduced from 306 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.082    0.082 profile_jad.py:63(batch)
+        5    0.000    0.000    0.082    0.016 test.py:1163(get)
+        5    0.000    0.000    0.082    0.016 testing.py:204(open)
+        5    0.000    0.000    0.081    0.016 test.py:1062(open)
+        5    0.000    0.000    0.081    0.016 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.080    0.016 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.080    0.016 app.py:1529(__call__)
+        5    0.000    0.000    0.080    0.016 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.079    0.016 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.079    0.016 app.py:879(dispatch_request)
+        5    0.000    0.000    0.079    0.016 auth.py:115(wrapper)
+        5    0.001    0.000    0.079    0.016 jad_support.py:141(checked)
+
+
+Timer unit: 0.001 s
+
+Total time: 0.0440366 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\work\baseline\services\incidents\routes.py
+Function: all_incidents at line 38
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    38                                           @bp.get('/incidents')
+    39                                           @protect('admin', 'auditor')
+    40                                           def all_incidents():
+    41         3         31.6     10.5     71.7      rows = repo().all('SELECT * FROM incidents ORDER BY incident_id DESC')
+    42         3         12.4      4.1     28.3      return success(rows, count=len(rows))
+
+Total time: 0.0340217 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\work\baseline\common\jad_support.py
+Function: JadRepository.all at line 75
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    75                                               def all(self, sql, params=()):
+    76        12          2.0      0.2      6.0          with self.connect() as conn:
+    77         6         32.0      5.3     94.0              return [dict(row) for row in conn.execute(sql, params).fetchall()]
+
+METRICS {"wall_ms": 15.979, "cpu_ms": 15.625, "python_peak_mib": 6.176, "rss_peak_mib": 62.957, "sha256": "5d3dffbeed3af9d08103480c1a5293fb73ec134e2ea91d859897b36ad5812633", "samples_ms": [16.294, 14.715, 15.569, 17.724, 15.979]}

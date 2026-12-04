@@ -1,0 +1,58 @@
+Using development secrets. Create a .env file (see .env.example).
+Windows-11-10.0.26300-SP0 3.12.14 SQLite 3.53.1
+GET /playbooks/1 | 100 actions with one history event each | 5 batches x 5 requests, after 2 warmups
+         7478 function calls (7436 primitive calls) in 0.017 seconds
+
+   Ordered by: cumulative time
+   List reduced from 314 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.017    0.017 profile_jad.py:63(batch)
+        5    0.000    0.000    0.017    0.003 test.py:1163(get)
+        5    0.000    0.000    0.017    0.003 testing.py:204(open)
+        5    0.000    0.000    0.016    0.003 test.py:1062(open)
+        5    0.000    0.000    0.016    0.003 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.016    0.003 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.016    0.003 app.py:1529(__call__)
+        5    0.000    0.000    0.016    0.003 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.015    0.003 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.015    0.003 app.py:879(dispatch_request)
+        5    0.000    0.000    0.015    0.003 auth.py:115(wrapper)
+        5    0.000    0.000    0.015    0.003 jad_support.py:141(checked)
+
+
+Timer unit: 0.001 s
+
+Total time: 0.0073418 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\services\playbooks\routes.py
+Function: detail at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                           @bp.get('/playbooks/<int:playbook_id>')
+    71                                           @protect('admin', 'analyst', 'auditor')
+    72                                           def detail(playbook_id):
+    73         3          1.8      0.6     24.5      row = playbook(playbook_id)
+    74         3          2.2      0.7     29.5      actions = repo().all('SELECT * FROM response_actions WHERE playbook_id=? ORDER BY step_number', (playbook_id,))
+    75         3          0.0      0.0      0.2      by_action = {item['action_id']: item for item in actions}
+    76       303          0.0      0.0      0.5      for item in actions:
+    77       300          0.0      0.0      0.6          item['history'] = []
+    78       306          2.5      0.0     34.6      for event in repo().all('SELECT h.* FROM action_history h JOIN response_actions a ON a.action_id=h.action_id '
+    79         3          0.0      0.0      0.0                              'WHERE a.playbook_id=? ORDER BY h.history_id', (playbook_id,)):
+    80       300          0.0      0.0      0.6          if event['action_id'] in by_action:
+    81       300          0.0      0.0      0.7              by_action[event['action_id']]['history'].append(event)
+    82         3          0.0      0.0      0.0      row['actions'] = actions
+    83         3          0.1      0.0      0.8      row['progress'] = {'total': len(actions), 'completed': sum(a['status'] == 'Completed' for a in actions)}
+    84         3          0.6      0.2      7.9      return success(row)
+
+Total time: 0.0084708 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\common\jad_support.py
+Function: JadRepository.all at line 75
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    75                                               def all(self, sql, params=()):
+    76        24          3.3      0.1     38.7          with self.connect() as conn:
+    77        12          5.2      0.4     61.3              return [dict(row) for row in conn.execute(sql, params)]
+
+METRICS {"wall_ms": 3.851, "cpu_ms": 3.125, "python_peak_mib": 0.186, "rss_peak_mib": 55.16, "sha256": "7b7ee36926fea8e6e39ebb94a0ba7f78e6e249f16005205f2541d7f6af14f9db", "samples_ms": [4.081, 3.826, 3.922, 3.851, 3.272]}
