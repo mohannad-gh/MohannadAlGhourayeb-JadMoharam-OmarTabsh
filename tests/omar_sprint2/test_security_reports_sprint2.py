@@ -189,6 +189,17 @@ def test_first_failing_source_in_order_is_reported(make_reports, live_server, un
 # ---------- status codes ----------
 
 class TestStatusCodes:
+    @pytest.mark.parametrize("path", ["/reports/summary?days=7", "/reports/activity?user=1&x=2", "/reports/circuits?a=b"])
+    def test_400_unexpected_query_parameters(self, make_reports, auth, path):
+        response = make_reports({}).get(path, headers=auth(AUDITOR))
+        assert response.status_code == 400
+        assert "Report endpoints take no query parameters" in response.json["message"]
+
+    def test_authentication_is_checked_before_validation(self, make_reports, auth):
+        client = make_reports({})
+        assert client.get("/reports/summary?days=7").status_code == 401
+        assert client.get("/reports/summary?days=7", headers=auth(USER)).status_code == 403
+
     def test_401_403_404(self, make_reports, auth):
         client = make_reports({})
         assert client.get("/reports/summary").status_code == 401

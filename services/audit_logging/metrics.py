@@ -14,7 +14,6 @@
 # endpoint is disabled (404), so metrics are never published by accident.
 
 import hmac
-import os
 import time
 
 from flask import Blueprint, Response, current_app, g, request
@@ -69,7 +68,7 @@ metrics_bp = Blueprint("audit_metrics", __name__)
 # Prometheus scrape endpoint - route developed by Omar Tabsh
 @metrics_bp.get("/metrics")
 def metrics():
-    token = current_app.config.get("METRICS_TOKEN") or os.environ.get("METRICS_TOKEN", "")
+    token = current_app.config.get("METRICS_TOKEN", "")
     if not token:
         return error("Metrics are disabled on this deployment", 404)
     supplied = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()

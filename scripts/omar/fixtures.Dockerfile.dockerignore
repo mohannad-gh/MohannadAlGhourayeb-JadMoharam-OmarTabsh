@@ -1,0 +1,7 @@
+**
+!scripts/__init__.py
+!scripts/omar/__init__.py
+!scripts/omar/mock_threat_feed.py
+!scripts/omar/feed_fixture.json
+!scripts/omar/fault_upstream.py
+!scripts/omar/db_fault.py

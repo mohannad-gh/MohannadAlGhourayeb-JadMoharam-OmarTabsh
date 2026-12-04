@@ -1,0 +1,9 @@
+# Grafana dashboard provisioning - Omar Tabsh, Sprint II
+apiVersion: 1
+providers:
+  - name: omar-sprint2
+    folder: Omar Tabsh - Sprint II
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards

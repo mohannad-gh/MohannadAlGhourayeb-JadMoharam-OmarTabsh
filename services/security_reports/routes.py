@@ -21,6 +21,15 @@ reports_bp = Blueprint("reports", __name__)
 CAN_GENERATE = (ADMIN, AUDITOR)
 
 
+def _reject_query_parameters():
+    """Sprint II input validation: report endpoints take no query parameters (400 if any are sent)."""
+    if request.args:
+        names = ", ".join(sorted(request.args))
+        return error(f"Unknown query parameter(s): {names}. Report endpoints take no query parameters", 400,
+                     {"parameters": sorted(request.args)})
+    return None
+
+
 def _fetch(client, breaker, authorization):
     if breaker is None:
         return client.fetch_all(authorization)
@@ -29,6 +38,9 @@ def _fetch(client, breaker, authorization):
 
 def _generate(title, source_keys, builder):
     """Fetch the records from every source, then compute the report."""
+    invalid = _reject_query_parameters()
+    if invalid:
+        return invalid
     clients = current_app.extensions["report_sources"]
     breakers = current_app.extensions.get("report_breakers", {})
     authorization = request.headers.get("Authorization", "")
@@ -64,6 +76,9 @@ def _generate(title, source_keys, builder):
 @reports_bp.get("/reports/circuits")
 @require_roles(*CAN_GENERATE)
 def circuit_status():
+    invalid = _reject_query_parameters()
+    if invalid:
+        return invalid
     clients = current_app.extensions["report_sources"]
     breakers = current_app.extensions.get("report_breakers", {})
     return success({key: {"service": clients[key].name, **breaker.snapshot()}

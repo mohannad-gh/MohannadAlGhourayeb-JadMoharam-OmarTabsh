@@ -1,0 +1,67 @@
+# Omar Tabsh - Sprint II fault instances for the HTTP 500 / 503 demonstrations
+# Use together with compose.omar.yaml (same project, same network and secrets):
+#
+#   docker compose -f compose.omar.yaml -f compose.omar-faults.yaml up -d --build \
+#       threat-intelligence-fault audit-logging-fault security-reports-fault fault-upstream
+#   docker compose -f compose.omar.yaml -f compose.omar-faults.yaml run --rm db-fault break /threats/threat_intelligence.sqlite threats
+#
+# Each fault instance runs the SAME image as the real service with its OWN disposable volume, so
+# the demonstration never touches the normal demo data. The faults come from outside the
+# application (a locked or damaged database file, a malformed upstream answer).
+
+services:
+  threat-intelligence-fault:
+    image: omar-sprint2/threat_intelligence:2.0
+    environment:
+      JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
+      SERVICE_API_KEY_FILE: /run/secrets/service_api_key
+      LOGS_SERVICE_URL: http://audit-logging:5005
+      SQLITE_BUSY_TIMEOUT: "1"
+    secrets: [jwt_secret_key, service_api_key]
+    volumes: [threat-fault-data:/data]
+    ports: ["127.0.0.1:15104:5004"]
+    networks: [omar-backend]
+    profiles: [faults]
+
+  audit-logging-fault:
+    image: omar-sprint2/audit_logging:2.0
+    environment:
+      JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
+      SERVICE_API_KEY_FILE: /run/secrets/service_api_key
+      SQLITE_BUSY_TIMEOUT: "1"
+    secrets: [jwt_secret_key, service_api_key]
+    volumes: [audit-fault-data:/data]
+    ports: ["127.0.0.1:15105:5005"]
+    networks: [omar-backend]
+    profiles: [faults]
+
+  security-reports-fault:
+    image: omar-sprint2/security_reports:2.0
+    environment:
+      JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
+      SERVICE_API_KEY_FILE: /run/secrets/service_api_key
+      LOGS_SERVICE_URL: http://audit-logging:5005
+      THREATS_SERVICE_URL: http://fault-upstream:8081
+    secrets: [jwt_secret_key, service_api_key]
+    ports: ["127.0.0.1:15106:5006"]
+    networks: [omar-backend]
+    profiles: [faults]
+
+  fault-upstream:
+    image: omar-sprint2/demo-fixtures:2.0
+    command: ["python", "-m", "scripts.omar.fault_upstream"]
+    networks: [omar-backend]
+    profiles: [faults]
+
+  db-fault:
+    image: omar-sprint2/demo-fixtures:2.0
+    entrypoint: ["python", "-m", "scripts.omar.db_fault"]
+    user: "10001"
+    volumes:
+      - threat-fault-data:/threats
+      - audit-fault-data:/audit
+    profiles: [faults]
+
+volumes:
+  threat-fault-data: {}
+  audit-fault-data: {}

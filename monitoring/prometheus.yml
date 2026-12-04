@@ -1,0 +1,18 @@
+# Prometheus scrape configuration - Omar Tabsh, Sprint II Operational Monitoring Dashboard
+# Scrapes the Audit Logging service (Service 5) every 5 s. The bearer token is a Compose secret
+# mounted at run time; it is never written in this file.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: audit-logging
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: ["audit-logging:5005"]
+        labels:
+          service: "Security Audit Logging"
+          owner: "Omar Tabsh"

@@ -232,3 +232,12 @@ postman/*.local.postman_environment.json
 # Local databases
 *.db
 *.sqlite3
+
+# Sprint II build outputs (Omar Tabsh services)
+services/*/target/
+services/*/.pybuilder/
+services/*/pytest-report.xml
+.coverage
+coverage.xml
+# Docker demo secrets are generated locally and never committed
+deploy/omar/secrets/

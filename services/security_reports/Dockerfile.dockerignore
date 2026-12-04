@@ -1,0 +1,8 @@
+# Build-context filter for this Dockerfile (BuildKit reads <Dockerfile>.dockerignore)
+**
+!requirements-omar.txt
+!common/*.py
+!services/__init__.py
+!services/*/*.py
+**/__pycache__
+**/build.py
