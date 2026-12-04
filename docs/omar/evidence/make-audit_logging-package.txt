@@ -1,0 +1,135 @@
+C:\Users\User\omar435\services\audit_logging> make package
+pyb clean publish
+PyBuilder version 0.13.25
+Build started at 2026-12-04 20:37:40
+------------------------------------------------------------
+[INFO]  Building omar-audit-logging version 2.0.0
+[INFO]  Executing build in c:\users\user\omar435\services\audit_logging
+[INFO]  Going to execute tasks: clean, publish
+[INFO]  Removing target directory c:\users\user\omar435\services\audit_logging\target
+[INFO]  Staged 17 runtime files for audit_logging
+[INFO]  Processing plugin packages 'build>=1.3.0' to be installed with {}
+[INFO]  Processing plugin packages 'pypandoc~=1.4' to be installed with {'upgrade': True}
+[INFO]  Processing plugin packages 'setuptools>=76.0' to be installed with {}
+[INFO]  Processing plugin packages 'twine>=1.15.0' to be installed with {'upgrade': True}
+[INFO]  Creating target 'build' VEnv in 'c:\users\user\omar435\services\audit_logging\target\venv\build\cpython-3.12.10.final.0'
+[INFO]  Processing dependency packages 'Flask==3.1.3' to be installed with {}
+[INFO]  Processing dependency packages 'PyJWT==2.10.1' to be installed with {}
+[INFO]  Processing dependency packages 'prometheus-client==0.21.1' to be installed with {}
+[INFO]  Processing dependency packages 'python-dotenv==1.0.1' to be installed with {}
+[INFO]  Processing dependency packages 'requests==2.32.3' to be installed with {}
+[INFO]  Processing dependency packages 'waitress==3.0.2' to be installed with {}
+[INFO]  Creating target 'test' VEnv in 'c:\users\user\omar435\services\audit_logging\target\venv\test\cpython-3.12.10.final.0'
+[INFO]  Processing dependency packages 'Flask==3.1.3' to be installed with {}
+[INFO]  Processing dependency packages 'PyJWT==2.10.1' to be installed with {}
+[INFO]  Processing dependency packages 'prometheus-client==0.21.1' to be installed with {}
+[INFO]  Processing dependency packages 'python-dotenv==1.0.1' to be installed with {}
+[INFO]  Processing dependency packages 'requests==2.32.3' to be installed with {}
+[INFO]  Processing dependency packages 'waitress==3.0.2' to be installed with {}
+[INFO]  Building distribution in c:\users\user\omar435\services\audit_logging\target\dist\omar-audit-logging-2.0.0
+[INFO]  Copying scripts to c:\users\user\omar435\services\audit_logging\target\dist\omar-audit-logging-2.0.0\scripts
+[INFO]  Writing setup.py as c:\users\user\omar435\services\audit_logging\target\dist\omar-audit-logging-2.0.0\setup.py
+[INFO]  Building binary distribution in c:\users\user\omar435\services\audit_logging\target\dist\omar-audit-logging-2.0.0
+[INFO]  Running Twine check for generated artifacts
+[INFO]  Deployable archive: target\audit_logging-2.0.0-deploy.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: omar-audit-logging
+             Version: 2.0.0
+      Base directory: c:\users\user\omar435\services\audit_logging
+        Environments: 
+               Tasks: clean [2570 ms] prepare [72248 ms] compile_sources [0 ms] run_unit_tests [0 ms] package [45 ms] run_integration_tests [0 ms] verify [0 ms] publish [36348 ms]
+Build finished at 2026-12-04 20:39:39
+Build took 119 seconds (119012 ms)
+cd ../.. && python -m scripts.omar.verify_package audit_logging services/audit_logging/target
+
+Wheel omar_audit_logging-2.0.0-py3-none-any.whl: 23 entries
+  common/__init__.py
+  common/app_setup.py
+  common/audit_client.py
+  common/audit_events.py
+  common/auth.py
+  common/config.py
+  common/database.py
+  common/omar_errors.py
+  common/responses.py
+  common/roles.py
+  omar_audit_logging-2.0.0.dist-info/METADATA
+  omar_audit_logging-2.0.0.dist-info/RECORD
+  omar_audit_logging-2.0.0.dist-info/WHEEL
+  omar_audit_logging-2.0.0.dist-info/namespace_packages.txt
+  omar_audit_logging-2.0.0.dist-info/top_level.txt
+  omar_audit_logging-2.0.0.dist-info/zip-safe
+  services/__init__.py
+  services/audit_logging/__init__.py
+  services/audit_logging/app.py
+  services/audit_logging/metrics.py
+  services/audit_logging/models.py
+  services/audit_logging/repository.py
+  services/audit_logging/routes.py
+  -> required runtime files present: 16/16
+
+Wheel dependencies (METADATA):
+  Requires-Dist: Flask==3.1.3
+  Requires-Dist: PyJWT==2.10.1
+  Requires-Dist: prometheus-client==0.21.1
+  Requires-Dist: python-dotenv==1.0.1
+  Requires-Dist: requests==2.32.3
+  Requires-Dist: waitress==3.0.2
+
+Source distribution omar_audit_logging-2.0.0.tar.gz: 27 entries
+  omar_audit_logging-2.0.0/PKG-INFO
+  omar_audit_logging-2.0.0/common/__init__.py
+  omar_audit_logging-2.0.0/common/app_setup.py
+  omar_audit_logging-2.0.0/common/audit_client.py
+  omar_audit_logging-2.0.0/common/audit_events.py
+  omar_audit_logging-2.0.0/common/auth.py
+  omar_audit_logging-2.0.0/common/config.py
+  omar_audit_logging-2.0.0/common/database.py
+  omar_audit_logging-2.0.0/common/omar_errors.py
+  omar_audit_logging-2.0.0/common/responses.py
+  omar_audit_logging-2.0.0/common/roles.py
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/PKG-INFO
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/SOURCES.txt
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/dependency_links.txt
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/namespace_packages.txt
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/requires.txt
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/top_level.txt
+  omar_audit_logging-2.0.0/omar_audit_logging.egg-info/zip-safe
+  omar_audit_logging-2.0.0/services/__init__.py
+  omar_audit_logging-2.0.0/services/audit_logging/__init__.py
+  omar_audit_logging-2.0.0/services/audit_logging/app.py
+  omar_audit_logging-2.0.0/services/audit_logging/metrics.py
+  omar_audit_logging-2.0.0/services/audit_logging/models.py
+  omar_audit_logging-2.0.0/services/audit_logging/repository.py
+  omar_audit_logging-2.0.0/services/audit_logging/routes.py
+  omar_audit_logging-2.0.0/setup.cfg
+  omar_audit_logging-2.0.0/setup.py
+  -> required runtime files present: 16/16
+
+Deployable zip audit_logging-2.0.0-deploy.zip: 19 entries
+  common/__init__.py
+  common/app_setup.py
+  common/audit_client.py
+  common/audit_events.py
+  common/auth.py
+  common/config.py
+  common/database.py
+  common/omar_errors.py
+  common/responses.py
+  common/roles.py
+  requirements-omar.txt
+  services/__init__.py
+  services/audit_logging/Dockerfile
+  services/audit_logging/__init__.py
+  services/audit_logging/app.py
+  services/audit_logging/metrics.py
+  services/audit_logging/models.py
+  services/audit_logging/repository.py
+  services/audit_logging/routes.py
+  -> required runtime files present: 18/18
+
+PACKAGE CHECK PASSED
+[exit code 0]

@@ -9,8 +9,14 @@
 #         random reference; the exception text and stack trace stay in the server log.
 # It is installed only by Omar Tabsh's three services, so other services keep their own handlers.
 
+import logging
+import os
 import sqlite3
+import sys
+import time
 import uuid
+
+from flask import g, request
 
 from common.responses import error
 
@@ -49,3 +55,32 @@ def install_error_handlers(app):
     @app.errorhandler(Exception)
     def unexpected_error(exc):
         return internal_error(app, exc)
+
+    if os.environ.get("ACCESS_LOG") == "1":
+        install_access_log(app)
+
+
+def install_access_log(app):
+    """One stdout line per request (method, path, status, duration) so `docker logs` shows traffic.
+
+    Query strings and headers (which may hold tokens) are never logged.
+    """
+    logger = logging.getLogger(f"access.{app.config.get('SERVICE_NAME', 'service')}")
+    if not logger.handlers:
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setFormatter(logging.Formatter("%(asctime)s %(name)s %(message)s"))
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        logger.propagate = False
+    app.logger.setLevel(logging.INFO)
+
+    @app.before_request
+    def start_clock():
+        g.access_started = time.perf_counter()
+
+    @app.after_request
+    def log_request(response):
+        started = g.get("access_started")
+        elapsed = (time.perf_counter() - started) * 1000 if started else 0.0
+        logger.info("%s %s -> %s (%.1f ms)", request.method, request.path, response.status_code, elapsed)
+        return response

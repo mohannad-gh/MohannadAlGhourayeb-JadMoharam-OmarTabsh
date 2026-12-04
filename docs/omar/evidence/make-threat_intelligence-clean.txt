@@ -1,0 +1,3 @@
+C:\Users\User\omar435\services\threat_intelligence> make clean
+python -c "import shutil, pathlib; shutil.rmtree('target', ignore_errors=True); pathlib.Path('pytest-report.xml').unlink(missing_ok=True); pathlib.Path('../../.coverage').unlink(missing_ok=True)"
+[exit code 0]
