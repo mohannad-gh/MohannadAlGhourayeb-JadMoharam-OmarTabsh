@@ -1,0 +1,24 @@
+{
+  "service": "threat_intelligence",
+  "label": "before",
+  "commit": "ede132d",
+  "workload": "POST /threats - create 500 indicators (fresh database per batch)",
+  "batches": 5,
+  "wall_seconds": [
+    13.218032600001607,
+    13.253793299998506,
+    15.249732099997345,
+    17.28586759999598,
+    18.051845899994078
+  ],
+  "median_wall_seconds": 15.249732099997345,
+  "median_cpu_seconds": 10.359375,
+  "responses": 500,
+  "statuses": [
+    201
+  ],
+  "output_sha256": "1e89c2c04e66fa90cb6b7e9f946d75d1e9c275dd79cfa5e0ba52977db2d7b510",
+  "peak_rss_mib": 53.875,
+  "rss_before_mib": 52.37890625,
+  "tracemalloc_peak_mib": 0.9399261474609375
+}

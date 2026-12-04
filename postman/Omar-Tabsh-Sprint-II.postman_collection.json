@@ -1,0 +1,1146 @@
+{
+  "info": {
+    "name": "Omar Tabsh - Sprint II (Threat Intelligence, Audit Logging, Security Reports)",
+    "description": "EECE 435L Sprint II requests for Omar Tabsh's services running in Docker (compose.omar.yaml, compose.omar-faults.yaml). Credentials are variables; values are supplied by a local environment and never stored here.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Setup - known records for persistence checks",
+      "item": [
+        {
+          "name": "Omar Tabsh - TI - 201 Created - known demo threat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Creates the record that must survive a container restart (409 on later runs means it already exists).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"persistence-check.example\",\n  \"description\": \"Known record used to prove persistence across container restarts\",\n  \"severity\": \"High\",\n  \"source\": \"Omar Tabsh demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 201 Created - known demo log",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"action\": \"SPRINT2_DEMO\",\n  \"description\": \"Known record for the persistence check\",\n  \"severity\": \"Information\",\n  \"related_service\": \"Audit Logging\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Threat Intelligence (Service 4) - HTTP status codes",
+      "item": [
+        {
+          "name": "Omar Tabsh - TI - 400 Bad Request - invalid IP address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Validation: 999.10.10.10 is not an IPv4/IPv6 address.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"999.10.10.10\",\n  \"description\": \"Invalid address\",\n  \"severity\": \"High\",\n  \"source\": \"Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 401 Unauthorized - no credentials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats",
+            "description": "No Authorization header: the caller is not authenticated.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 403 Forbidden - analyst deletes a threat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{threats_url}}/threats/1",
+            "description": "Valid analyst token, but only administrators may delete threats.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 404 Not Found - unknown threat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats/987654",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 500 Internal Server Error - damaged schema (fault instance)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_fault_url}}/threats",
+            "description": "Fault instance after the db-fault fixture renamed the threats table.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"No internal details exposed\", () => { const t = pm.response.text(); pm.expect(t).not.to.include(\"Traceback\"); pm.expect(t).not.to.include(\"sqlite\"); pm.expect(pm.response.json().message).to.eql(\"Internal server error\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 503 Service Unavailable - database locked (fault instance)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_fault_url}}/threats",
+            "description": "Fault instance while the db-fault fixture holds an exclusive lock.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - TI - 503 Service Unavailable - threat feed down",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/import",
+            "description": "The threat-feed container is stopped: the external dependency is unavailable.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security Audit Logging (Service 5) - HTTP status codes",
+      "item": [
+        {
+          "name": "Omar Tabsh - Audit - 400 Bad Request - invalid severity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{logs_url}}/logs",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"action\": \"LOGIN_FAILED\",\n  \"description\": \"Bad severity\",\n  \"severity\": \"Panic\",\n  \"related_service\": \"Users\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 401 Unauthorized - no credentials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_url}}/logs",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 403 Forbidden - auditor deletes a log",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{logs_url}}/logs/1",
+            "description": "Auditors are read-only; deleting audit records is administrator-only.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditor_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 404 Not Found - unknown log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_url}}/logs/987654",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 500 Internal Server Error - damaged schema (fault instance)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_fault_url}}/logs",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"No internal details exposed\", () => { const t = pm.response.text(); pm.expect(t).not.to.include(\"Traceback\"); pm.expect(t).not.to.include(\"sqlite\"); pm.expect(pm.response.json().message).to.eql(\"Internal server error\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Audit - 503 Service Unavailable - database locked (fault instance)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_fault_url}}/logs",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security Reports (Service 6) - HTTP status codes",
+      "item": [
+        {
+          "name": "Omar Tabsh - Reports - 400 Bad Request - unexpected query parameter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats?days=7",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditor_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Reports - 401 Unauthorized - no credentials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Reports - 403 Forbidden - analyst requests a report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "Only administrators and auditors may generate reports.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Reports - 404 Not Found - unknown report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/forecast",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Reports - 500 Internal Server Error - malformed upstream data (fault instance)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_fault_url}}/reports/threats",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"No internal details exposed\", () => { const t = pm.response.text(); pm.expect(t).not.to.include(\"Traceback\"); pm.expect(t).not.to.include(\"sqlite\"); pm.expect(pm.response.json().message).to.eql(\"Internal server error\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Reports - 503 Service Unavailable - Users service unavailable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/summary",
+            "description": "The Users service is not part of this deployment.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancement 1 - External threat-intelligence feed (Threat Intelligence)",
+      "item": [
+        {
+          "name": "Omar Tabsh - Feed - 200 preview (analyst, nothing stored)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/preview",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"8 accepted, 5 rejected, 1 duplicate\", () => { const s = pm.response.json().summary; pm.expect([s.accepted, s.rejected]).to.eql([8, 5]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Feed - 201 import (admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/import",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Feed - 200 re-import (duplicates only)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/import",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Nothing imported twice\", () => pm.expect(pm.response.json().summary.imported).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Feed - 403 import as analyst",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/import",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Feed - 503 feed too slow (timeout)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/preview",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Feed - 502 feed returned invalid JSON",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{threats_url}}/threats/feed/preview",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 502\", () => pm.response.to.have.status(502));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancement 2 - Operational monitoring (Audit Logging)",
+      "item": [
+        {
+          "name": "Omar Tabsh - Metrics - 401 without the metrics token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_url}}/metrics",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Metrics - 200 Prometheus metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{logs_url}}/metrics",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{metrics_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancement 3 - Circuit breaker (Security Reports)",
+      "item": [
+        {
+          "name": "Omar Tabsh - Breaker - 503 upstream unreachable (counts a failure)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Breaker - 503 circuit open (fails fast)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error body\", () => pm.expect(pm.response.json().status).to.eql(\"error\"));",
+                  "pm.test(\"Retry-After header present\", () => pm.response.to.have.header(\"Retry-After\"));",
+                  "pm.test(\"Circuit is open\", () => pm.expect(pm.response.json().errors.circuit).to.eql(\"open\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Breaker - 200 circuit states",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/circuits",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auditor_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Omar Tabsh - Breaker - 200 recovered report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reports_url}}/reports/threats",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "threats_url",
+      "value": "http://127.0.0.1:15004"
+    },
+    {
+      "key": "logs_url",
+      "value": "http://127.0.0.1:15005"
+    },
+    {
+      "key": "reports_url",
+      "value": "http://127.0.0.1:15006"
+    },
+    {
+      "key": "threats_fault_url",
+      "value": "http://127.0.0.1:15104"
+    },
+    {
+      "key": "logs_fault_url",
+      "value": "http://127.0.0.1:15105"
+    },
+    {
+      "key": "reports_fault_url",
+      "value": "http://127.0.0.1:15106"
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "analyst_token",
+      "value": ""
+    },
+    {
+      "key": "auditor_token",
+      "value": ""
+    },
+    {
+      "key": "user_token",
+      "value": ""
+    },
+    {
+      "key": "metrics_token",
+      "value": ""
+    }
+  ]
+}

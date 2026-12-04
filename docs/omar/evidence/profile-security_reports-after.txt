@@ -1,0 +1,127 @@
+C:\Users\User\omar435> python scripts/omar/profile_service.py security_reports --source . --label after
+Omar Tabsh - Sprint II profiling - security_reports - AFTER
+Source tree : C:\Users\User\omar435 (commit 6808d3f)
+Workload    : GET /reports/summary - 30 summaries, 4 upstream services (500 users, 1,000 assets, 2,000 incidents, 2,000 threats)
+Python      : 3.12.10 on win32; 5 timed batches after 1 warm-up batch
+
+Wall time per batch (s): 2.183, 2.720, 2.986, 2.201, 2.533
+Median wall time       : 2.533 s   CPU median: 2.141 s
+Responses              : 30 (HTTP [200])   output SHA-256: 5905d01850ac34bc
+
+--- cProfile (one batch, top 16 by cumulative time) ---
+         2055337 function calls (2044601 primitive calls) in 4.018 seconds
+   Ordered by: cumulative time
+   List reduced from 741 to 16 due to restriction <16>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    4.020    4.020 profile_service.py:204(run)
+       31    0.000    0.000    4.015    0.130 profile_service.py:206(<genexpr>)
+       30    0.000    0.000    4.015    0.134 test.py:1163(get)
+       30    0.001    0.000    4.015    0.134 testing.py:204(open)
+       30    0.000    0.000    3.997    0.133 test.py:1062(open)
+       30    0.001    0.000    3.995    0.133 test.py:984(run_wsgi_app)
+       30    0.001    0.000    3.981    0.133 test.py:1230(run_wsgi_app)
+       30    0.000    0.000    3.978    0.133 app.py:1529(__call__)
+       30    0.000    0.000    3.977    0.133 app.py:1479(wsgi_app)
+       30    0.000    0.000    3.961    0.132 app.py:904(full_dispatch_request)
+       30    0.000    0.000    3.955    0.132 app.py:879(dispatch_request)
+       30    0.001    0.000    3.954    0.132 auth.py:115(wrapper)
+       30    0.045    0.002    3.941    0.131 routes.py:89(summary_report)
+       30    0.003    0.000    3.895    0.130 routes.py:39(_generate)
+      120    0.004    0.000    3.755    0.031 _base.py:428(result)
+      359    0.007    0.000    3.609    0.010 threading.py:323(wait)
+
+--- cProfile (top 8 by own time) ---
+   Ordered by: internal time
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   204600    0.494    0.000    0.821    0.000 report_builder.py:47(_is)
+  210/209    0.430    0.002    0.427    0.002 decoder.py:344(raw_decode)
+2411/1200    0.349    0.000    0.077    0.000 {method 'recv_into' of '_socket.socket' objects}
+   204600    0.328    0.000    1.185    0.000 report_builder.py:64(<genexpr>)
+   430350    0.237    0.000    0.237    0.000 {method 'lower' of 'str' objects}
+       30    0.193    0.006    1.743    0.058 report_builder.py:61(summary)
+   144600    0.170    0.000    0.262    0.000 report_builder.py:23(field)
+   207600    0.128    0.000    0.128    0.000 {method 'get' of 'dict' objects}
+
+--- line_profiler: _generate (one batch, times in ms) ---
+Total time: 4.3223 s
+File: C:\Users\User\omar435\services\security_reports\routes.py
+Function: _generate at line 39
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    39                                           def _generate(title, source_keys, builder):
+    40                                               """Fetch the records from every source, then compute the report."""
+    41        30          2.0      0.1      0.0      invalid = _reject_query_parameters()
+    42        30          0.0      0.0      0.0      if invalid:
+    43                                                   return invalid
+    44        30          0.4      0.0      0.0      clients = current_app.extensions["report_sources"]
+    45        30          0.3      0.0      0.0      breakers = current_app.extensions.get("report_breakers", {})
+    46        30          0.6      0.0      0.0      authorization = request.headers.get("Authorization", "")
+    47        30          0.1      0.0      0.0      jobs = [(clients[key], breakers.get(key)) for key in source_keys]
+    48        30          0.0      0.0      0.0      try:
+    49        30          0.0      0.0      0.0          if len(jobs) == 1:
+    50                                                       results = [_fetch(*jobs[0], authorization)]
+    51                                                   else:
+    52                                                       # Sprint II optimization: the sources are independent, so they are fetched
+    53                                                       # concurrently. Results are read back in source order, so the first failing
+    54                                                       # source (in that order) is the one reported, as in Sprint I.
+    55        60         30.1      0.5      0.7              with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+    56        30        646.6     21.6     15.0                  futures = [pool.submit(_fetch, client, breaker, authorization) for client, breaker in jobs]
+    57        30       1817.2     60.6     42.0                  results = [future.result() for future in futures]
+    58                                               except CircuitOpenError as exc:
+    59                                                   return service_unavailable(
+    60                                                       f"Could not generate the {title}: the {exc.name} service is temporarily unavailable "
+    61                                                       f"(circuit open, failing fast). Retry after {exc.retry_after} seconds",
+    62                                                       exc.retry_after, {"source": exc.name, "circuit": "open"})
+    63                                               except DataSourceError as exc:
+    64                                                   message = f"Could not generate the {title}: {exc}"
+    65                                                   if exc.status_code == 503:
+    66                                                       return service_unavailable(message, 10, {"source": exc.source_name})
+    67                                                   return error(message, exc.status_code, {"source": exc.source_name})
+    68                                           
+    69        30       1814.0     60.5     42.0      report = builder(**dict(zip(source_keys, results)))
+    70        30          1.7      0.1      0.0      report["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    71        30          0.4      0.0      0.0      report["data_sources"] = [clients[key].describe() for key in source_keys]
+    72        30          8.7      0.3      0.2      return success(report, f"{title} generated successfully")
+
+--- line_profiler: ServiceClient.fetch_all (one batch, times in ms) ---
+Total time: 5.80691 s
+File: C:\Users\User\omar435\services\security_reports\data_sources.py
+Function: ServiceClient.fetch_all at line 67
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    67                                               def fetch_all(self, authorization_header):
+    68                                                   # Sprint II: bounded (connect, read) timeouts so a hung upstream cannot hold the request
+    69       120          0.1      0.0      0.0          try:
+    70       240       5299.6     22.1     91.3              response = requests.get(self.url, headers={"Authorization": authorization_header},
+    71       120          0.4      0.0      0.0                                      timeout=(min(CONNECT_TIMEOUT_SECONDS, self.timeout), self.timeout))
+    72                                                   except requests.Timeout:
+    73                                                       raise DataSourceError(self.name, f"The {self.name} service did not answer within "
+    74                                                                                        f"{self.timeout:g} seconds", 503)
+    75                                                   except requests.RequestException:
+    76                                                       raise DataSourceError(self.name, f"The {self.name} service is not reachable at {self.url}. "
+    77                                                                                        "Make sure it is running", 503)
+    78                                           
+    79       120          0.1      0.0      0.0          try:
+    80       120        463.0      3.9      8.0              body = response.json()
+    81                                                   except ValueError:
+    82                                                       body = None
+    83                                           
+    84       120          0.2      0.0      0.0          if response.status_code != 200:
+    85                                                       detail = body.get("message") if isinstance(body, dict) else response.text[:200]
+    86                                                       raise DataSourceError(self.name, f"The {self.name} service answered HTTP "
+    87                                                                                        f"{response.status_code}: {detail}", 502, response.status_code)
+    88                                           
+    89       120          1.2      0.0      0.0          records = extract_records(body)
+    90       120          0.1      0.0      0.0          if records is None:
+    91                                                       raise DataSourceError(self.name, f"The {self.name} service returned data in an "
+    92                                                                                        "unexpected format (no list of records found)", 502)
+    93       120         42.1      0.4      0.7          return [record for record in records if isinstance(record, dict)]
+
+--- memory ---
+memory_profiler peak RSS during one batch: 57.4 MiB (process before batch: 56.5 MiB)
+tracemalloc peak Python allocations      : 3.32 MiB
+
+RESULT AFTER: median 2.533 s per batch, peak RSS 57.4 MiB, output SHA-256 5905d01850ac34bc
+
+Summary written to docs/omar/evidence/profile-security_reports-after.json
+[exit code 0]
