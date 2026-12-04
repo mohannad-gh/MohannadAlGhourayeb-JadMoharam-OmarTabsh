@@ -1,0 +1,27 @@
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 85%]
+....................................                                     [100%]
+- generated xml file: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\docs\jad\evidence\pytest.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+common\jad_support.py                  196      7    96%   101, 120, 254-256, 266-267
+services\incidents\__init__.py           0      0   100%
+services\incidents\app.py                7      1    86%   11
+services\incidents\build.py             18     18     0%   1-25
+services\incidents\routes.py            96      8    92%   23, 75, 77, 89, 107, 111, 131, 133
+services\notifications\__init__.py       0      0   100%
+services\notifications\app.py            7      1    86%   11
+services\notifications\build.py         18     18     0%   1-25
+services\notifications\routes.py       101      1    99%   84
+services\playbooks\__init__.py           0      0   100%
+services\playbooks\app.py                7      1    86%   11
+services\playbooks\build.py             18     18     0%   1-25
+services\playbooks\routes.py           127      7    94%   122-124, 135, 139, 142, 148
+------------------------------------------------------------------
+TOTAL                                  595     80    87%
+Coverage JSON written to file docs/jad/evidence/coverage.json
+252 passed in 30.35s

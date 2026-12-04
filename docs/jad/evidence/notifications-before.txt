@@ -1,0 +1,70 @@
+Using development secrets. Create a .env file (see .env.example).
+QUERY PLAN: SCAN notifications
+Windows-11-10.0.26300-SP0 3.12.14 SQLite 3.53.1
+GET /notifications/search?severity=Critical | 40 matching alerts from 80000 | 5 batches x 5 requests, after 2 warmups
+         6783 function calls (6741 primitive calls) in 0.038 seconds
+
+   Ordered by: cumulative time
+   List reduced from 317 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.038    0.038 profile_jad.py:63(batch)
+        5    0.000    0.000    0.038    0.008 test.py:1163(get)
+        5    0.000    0.000    0.038    0.008 testing.py:204(open)
+        5    0.000    0.000    0.038    0.008 test.py:1062(open)
+        5    0.000    0.000    0.038    0.008 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.037    0.007 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.037    0.007 app.py:1529(__call__)
+        5    0.000    0.000    0.037    0.007 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.037    0.007 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.036    0.007 app.py:879(dispatch_request)
+        5    0.000    0.000    0.036    0.007 auth.py:115(wrapper)
+        5    0.000    0.000    0.036    0.007 jad_support.py:141(checked)
+
+
+Timer unit: 0.001 s
+
+Total time: 0.0195545 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\work\baseline\services\notifications\routes.py
+Function: search at line 67
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    67                                           @bp.get('/notifications/search')
+    68                                           @protect('admin', 'analyst', 'auditor')
+    69                                           def search():
+    70         3          0.1      0.0      0.5      unknown = request.args.keys() - {'user_id', 'type', 'severity', 'status'}
+    71         3          0.0      0.0      0.2      if unknown or any(len(request.args.getlist(key)) != 1 for key in request.args):
+    72                                                   raise ApiError('Unknown or repeated search parameters')
+    73         3          0.0      0.0      0.0      conditions, values = [], []
+    74         3          0.0      0.0      0.0      requested_user = None
+    75         3          0.0      0.0      0.1      if 'user_id' in request.args:
+    76                                                   raw = request.args['user_id']
+    77                                                   if not raw.isascii() or not raw.isdigit():
+    78                                                       raise ApiError('user_id must be a positive integer')
+    79                                                   requested_user = integer(int(raw), 'user_id')
+    80         3          0.0      0.0      0.0      if g.current_user['role'] == 'analyst':
+    81                                                   requested_user = requested_user or g.current_user['user_id']
+    82                                                   personal_access({'user_id': requested_user})
+    83         3          0.0      0.0      0.0      if requested_user is not None:
+    84                                                   conditions.append('user_id=?')
+    85                                                   values.append(requested_user)
+    86        12          0.0      0.0      0.0      for field, choices in (('type', TYPES), ('severity', SEVERITIES), ('status', ('Unread', 'Read'))):
+    87         9          0.0      0.0      0.2          if field in request.args:
+    88         3          0.0      0.0      0.0              conditions.append(f'{field}=?')
+    89         3          0.0      0.0      0.2              values.append(enum(request.args[field], field, choices))
+    90         3          0.0      0.0      0.0      sql = 'SELECT * FROM notifications' + (' WHERE ' + ' AND '.join(conditions) if conditions else '')
+    91         3         19.0      6.3     97.2      rows = repo().all(sql + ' ORDER BY notification_id DESC', values)
+    92         3          0.3      0.1      1.6      return success(rows, count=len(rows))
+
+Total time: 0.0211686 s
+File: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\work\baseline\common\jad_support.py
+Function: JadRepository.all at line 75
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    75                                               def all(self, sql, params=()):
+    76        12          2.1      0.2      9.8          with self.connect() as conn:
+    77         6         19.1      3.2     90.2              return [dict(row) for row in conn.execute(sql, params).fetchall()]
+
+METRICS {"wall_ms": 7.275, "cpu_ms": 6.25, "python_peak_mib": 0.044, "rss_peak_mib": 56.848, "sha256": "08b4e58b5d8caf7fe6482e99774a34146df9d15e0e6b9140a11f8ca459599ae3", "samples_ms": [7.275, 7.204, 7.286, 7.175, 7.366]}

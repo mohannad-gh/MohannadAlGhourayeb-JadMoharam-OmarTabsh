@@ -1,0 +1,92 @@
+python -c "from pathlib import Path; import shutil; shutil.rmtree('target', ignore_errors=True); Path('.coverage').unlink(missing_ok=True)"
+python -m pip install -r ../../requirements-jad-dev.txt
+Requirement already satisfied: Flask==3.1.3 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (3.1.3)
+Requirement already satisfied: PyJWT==2.10.1 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 2)) (2.10.1)
+Requirement already satisfied: requests==2.32.3 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 3)) (2.32.3)
+Requirement already satisfied: python-dotenv==1.0.1 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 4)) (1.0.1)
+Requirement already satisfied: waitress==3.0.2 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 5)) (3.0.2)
+Requirement already satisfied: pytest==8.3.4 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 2)) (8.3.4)
+Requirement already satisfied: pytest-cov==7.1.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 3)) (7.1.0)
+Requirement already satisfied: pybuilder==0.13.25 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 4)) (0.13.25)
+Requirement already satisfied: line-profiler==5.1.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 5)) (5.1.0)
+Requirement already satisfied: memory-profiler==0.61.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 6)) (0.61.0)
+Requirement already satisfied: psutil in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from -r ../../requirements-jad-dev.txt (line 7)) (7.2.2)
+Requirement already satisfied: blinker>=1.9.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from Flask==3.1.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 1)) (3.1.9)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from requests==2.32.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 3)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from requests==2.32.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 3)) (3.21)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from requests==2.32.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 3)) (2.8.0)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from requests==2.32.3->-r C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\requirements-jad.txt (line 3)) (2026.11.20)
+Requirement already satisfied: colorama in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from pytest==8.3.4->-r ../../requirements-jad-dev.txt (line 2)) (0.4.6)
+Requirement already satisfied: iniconfig in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from pytest==8.3.4->-r ../../requirements-jad-dev.txt (line 2)) (2.3.1)
+Requirement already satisfied: packaging in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from pytest==8.3.4->-r ../../requirements-jad-dev.txt (line 2)) (26.4)
+Requirement already satisfied: pluggy<2,>=1.5 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from pytest==8.3.4->-r ../../requirements-jad-dev.txt (line 2)) (1.7.0)
+Requirement already satisfied: coverage>=7.10.6 in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov==7.1.0->-r ../../requirements-jad-dev.txt (line 3)) (7.18.0)
+Requirement already satisfied: typing_extensions in c:\users\jadmo\documents\codex\2026-12-04\che\work\venv\lib\site-packages (from line-profiler==5.1.0->-r ../../requirements-jad-dev.txt (line 5)) (4.16.0)
+pyb assemble
+PyBuilder version 0.13.25
+Build started at 2026-12-04 19:22:09
+------------------------------------------------------------
+[INFO]  Building jad-notifications version 2.0
+[INFO]  Executing build in c:\users\jadmo\documents\codex\2026-12-04\che\outputs\sprint-ii\services\notifications
+[INFO]  Going to execute task assemble
+Packaged 18 files in c:\users\jadmo\documents\codex\2026-12-04\che\outputs\sprint-ii\services\notifications\target\notifications-2.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: jad-notifications
+             Version: 2.0
+      Base directory: c:\users\jadmo\documents\codex\2026-12-04\che\outputs\sprint-ii\services\notifications
+        Environments: 
+               Tasks: assemble [5 ms]
+Build finished at 2026-12-04 19:22:10
+Build took 0 seconds (957 ms)
+python -m pytest ../../tests/sprint2/test_notifications.py ../../tests/sprint2/test_status.py -k "notifications" --cov=services.notifications --cov=common.jad_support --cov-report=term-missing
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.3.4, pluggy-1.7.0
+rootdir: C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 26 items / 12 deselected / 14 selected
+
+..\..\tests\sprint2\test_notifications.py ........                       [ 57%]
+..\..\tests\sprint2\test_status.py ......                                [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                                                                                    Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------------------------------------------------
+C:\Users\Jadmo\Documents\Codex\2026-12-04\che\outputs\sprint-ii\common\jad_support.py     196     34    83%   56, 92, 98, 101, 110, 120, 122, 135, 147-149, 151-153, 165-169, 201, 209-216, 221-223, 226-227, 254-256, 266-267
+__init__.py                                                                                 0      0   100%
+app.py                                                                                      7      1    86%   11
+build.py                                                                                   18     18     0%   1-25
+routes.py                                                                                 101     40    60%   73-74, 81-90, 97-119, 126-131
+---------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                                     322     93    71%
+====================== 14 passed, 12 deselected in 0.74s ======================
+python -m zipfile -l target/notifications-2.0.zip
+File Name                                             Modified             Size
+common/__init__.py                             2026-12-04 19:07:22           41
+common/app_setup.py                            2026-12-04 19:07:22         1341
+common/audit_client.py                         2026-12-04 19:07:22         2682
+common/audit_events.py                         2026-12-04 19:07:22         3283
+common/auth.py                                 2026-12-04 19:07:22         6339
+common/config.py                               2026-12-04 19:07:22         2654
+common/database.py                             2026-12-04 19:07:22          614
+common/jad_support.py                          2026-12-04 19:10:16        12008
+common/responses.py                            2026-12-04 19:07:22         1024
+common/roles.py                                2026-12-04 19:07:22         1172
+services/notifications/__init__.py             2026-12-04 19:07:22           34
+services/notifications/app.py                  2026-12-04 19:07:22          300
+services/notifications/build.py                2026-12-04 19:09:48          623
+services/notifications/routes.py               2026-12-04 19:10:16         6183
+services/__init__.py                           2026-12-04 19:07:22            0
+database/schema_jad_moharam.sql                2026-12-04 19:10:16         3679
+requirements-jad.txt                           2026-12-04 19:09:48           81
+services/notifications/Dockerfile              2026-12-04 19:09:48          419
