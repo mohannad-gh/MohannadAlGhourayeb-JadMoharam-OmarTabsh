@@ -1,0 +1,24 @@
+{
+  "service": "security_reports",
+  "label": "before",
+  "commit": "ede132d",
+  "workload": "GET /reports/summary - 30 summaries, 4 upstream services (500 users, 1,000 assets, 2,000 incidents, 2,000 threats)",
+  "batches": 5,
+  "wall_seconds": [
+    5.826262900001893,
+    4.996724600001471,
+    5.846901599994453,
+    6.366501500000595,
+    6.263425500001176
+  ],
+  "median_wall_seconds": 5.846901599994453,
+  "median_cpu_seconds": 2.15625,
+  "responses": 30,
+  "statuses": [
+    200
+  ],
+  "output_sha256": "5905d01850ac34bc0002d096dd14582fce40de517dc0bf5eaefa4e51d7b6c2c7",
+  "peak_rss_mib": 56.2421875,
+  "rss_before_mib": 53.4921875,
+  "tracemalloc_peak_mib": 2.966904640197754
+}

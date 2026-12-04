@@ -1,0 +1,24 @@
+{
+  "service": "audit_logging",
+  "label": "after",
+  "commit": "6808d3f",
+  "workload": "GET /logs/search?date=D - 120 date searches over 60,000 audit records",
+  "batches": 5,
+  "wall_seconds": [
+    1.0863525000022491,
+    1.3266764999934821,
+    1.4111358000009204,
+    1.1932148999985657,
+    1.7722199999989243
+  ],
+  "median_wall_seconds": 1.3266764999934821,
+  "median_cpu_seconds": 1.328125,
+  "responses": 120,
+  "statuses": [
+    200
+  ],
+  "output_sha256": "812a4877a7dbc6090cd8ec8296d7f848b8a0053a4d9fd3ad98e3774dab649308",
+  "peak_rss_mib": 127.265625,
+  "rss_before_mib": 124.65234375,
+  "tracemalloc_peak_mib": 33.810916900634766
+}

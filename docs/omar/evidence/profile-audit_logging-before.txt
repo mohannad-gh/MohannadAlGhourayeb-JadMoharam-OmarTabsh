@@ -1,0 +1,102 @@
+C:\Users\User\omar435> python scripts/omar/profile_service.py audit_logging --source ../omar435-baseline --label before
+Omar Tabsh - Sprint II profiling - audit_logging - BEFORE
+Source tree : C:\Users\User\omar435-baseline (commit ede132d)
+Workload    : GET /logs/search?date=D - 120 date searches over 60,000 audit records
+Python      : 3.12.10 on win32; 5 timed batches after 1 warm-up batch
+
+Wall time per batch (s): 4.695, 4.766, 4.867, 4.465, 4.454
+Median wall time       : 4.695 s   CPU median: 4.672 s
+Responses              : 120 (HTTP [200])   output SHA-256: 812a4877a7dbc609
+
+--- cProfile (one batch, top 16 by cumulative time) ---
+         226039 function calls (224830 primitive calls) in 4.022 seconds
+   Ordered by: cumulative time
+   List reduced from 351 to 16 due to restriction <16>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.002    0.002    4.022    4.022 profile_service.py:130(run)
+      121    0.001    0.000    3.844    0.032 profile_service.py:132(<genexpr>)
+      120    0.001    0.000    3.843    0.032 test.py:1163(get)
+      120    0.002    0.000    3.842    0.032 testing.py:204(open)
+      120    0.001    0.000    3.782    0.032 test.py:1062(open)
+      120    0.002    0.000    3.776    0.031 test.py:984(run_wsgi_app)
+      120    0.002    0.000    3.720    0.031 test.py:1230(run_wsgi_app)
+      120    0.001    0.000    3.711    0.031 app.py:1529(__call__)
+      120    0.001    0.000    3.710    0.031 app.py:1479(wsgi_app)
+      120    0.001    0.000    3.660    0.030 app.py:904(full_dispatch_request)
+      120    0.001    0.000    3.641    0.030 app.py:879(dispatch_request)
+      120    0.012    0.000    3.637    0.030 auth.py:115(wrapper)
+      120    0.007    0.000    3.587    0.030 routes.py:59(search_logs)
+      120    0.059    0.000    3.364    0.028 repository.py:80(search)
+      120    1.502    0.013    1.502    0.013 {method 'execute' of 'sqlite3.Connection' objects}
+      120    1.474    0.012    1.474    0.012 {method 'fetchall' of 'sqlite3.Cursor' objects}
+
+--- cProfile (top 8 by own time) ---
+   Ordered by: internal time
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      120    1.502    0.013    1.502    0.013 {method 'execute' of 'sqlite3.Connection' objects}
+      120    1.474    0.012    1.474    0.012 {method 'fetchall' of 'sqlite3.Cursor' objects}
+      360    0.164    0.000    0.164    0.000 decoder.py:344(raw_decode)
+      120    0.163    0.001    0.163    0.001 encoder.py:205(iterencode)
+    60000    0.120    0.000    0.120    0.000 repository.py:51(_to_dict)
+      120    0.072    0.001    0.077    0.001 {built-in method _sqlite3.connect}
+      120    0.059    0.000    3.364    0.028 repository.py:80(search)
+      120    0.048    0.000    0.048    0.000 {built-in method nt.mkdir}
+
+--- line_profiler: search_logs (one batch, times in ms) ---
+Total time: 4.27889 s
+File: C:\Users\User\omar435-baseline\services\audit_logging\routes.py
+Function: search_logs at line 59
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    59                                           @logs_bp.get("/logs/search")
+    60                                           @require_roles(*CAN_SEARCH)
+    61                                           def search_logs():
+    62       120          0.2      0.0      0.0      try:
+    63       120         57.8      0.5      1.4          filters = LogValidator.validate_search(request.args)
+    64                                               except ValidationError as exc:
+    65                                                   return error("Invalid search filters", 400, exc.errors)
+    66       120       3994.1     33.3     93.3      logs = _repository().search(**filters)
+    67       240        226.7      0.9      5.3      return success(logs, f"{len(logs)} log record(s) matched the search",
+    68       120          0.2      0.0      0.0                     count=len(logs), filters=filters)
+
+--- line_profiler: AuditLogRepository.search (one batch, times in ms) ---
+Total time: 3.98461 s
+File: C:\Users\User\omar435-baseline\services\audit_logging\repository.py
+Function: AuditLogRepository.search at line 80
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    80                                               def search(self, user_id=None, date=None, date_from=None, date_to=None,
+    81                                                          action=None, severity=None, related_service=None):
+    82       120          0.2      0.0      0.0          conditions, params = [], []
+    83       720          0.6      0.0      0.0          for column, value in (("user_id", user_id), ("action", action),
+    84       120          0.1      0.0      0.0                                ("severity", severity), ("related_service", related_service)):
+    85       480          0.3      0.0      0.0              if value is not None:
+    86                                                           conditions.append(f"{column} = ?")
+    87                                                           params.append(value)
+    88                                                   # substr(timestamp, 1, 10) is the 'YYYY-MM-DD' part of the timestamp
+    89       120          0.1      0.0      0.0          if date:
+    90       120          0.1      0.0      0.0              conditions.append("substr(timestamp, 1, 10) = ?")
+    91       120          0.1      0.0      0.0              params.append(date)
+    92       120          0.1      0.0      0.0          if date_from:
+    93                                                       conditions.append("substr(timestamp, 1, 10) >= ?")
+    94                                                       params.append(date_from)
+    95       120          0.1      0.0      0.0          if date_to:
+    96                                                       conditions.append("substr(timestamp, 1, 10) <= ?")
+    97                                                       params.append(date_to)
+    98                                           
+    99       120          0.1      0.0      0.0          query = "SELECT * FROM logs"
+   100       120          0.1      0.0      0.0          if conditions:
+   101       120          0.3      0.0      0.0              query += " WHERE " + " AND ".join(conditions)
+   102       120          0.1      0.0      0.0          query += " ORDER BY log_id DESC"
+   103       240        251.1      1.0      6.3          with self._connect() as conn:
+   104       120       3494.7     29.1     87.7              rows = conn.execute(query, params).fetchall()
+   105       120        236.7      2.0      5.9          return [self._to_dict(row) for row in rows]
+
+--- memory ---
+memory_profiler peak RSS during one batch: 124.6 MiB (process before batch: 122.5 MiB)
+tracemalloc peak Python allocations      : 33.80 MiB
+
+RESULT BEFORE: median 4.695 s per batch, peak RSS 124.6 MiB, output SHA-256 812a4877a7dbc609
+
+Summary written to docs/omar/evidence/profile-audit_logging-before.json
+[exit code 0]

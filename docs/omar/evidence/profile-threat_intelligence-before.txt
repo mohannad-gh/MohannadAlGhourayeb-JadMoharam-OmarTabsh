@@ -1,0 +1,128 @@
+C:\Users\User\omar435> python scripts/omar/profile_service.py threat_intelligence --source ../omar435-baseline --label before
+Omar Tabsh - Sprint II profiling - threat_intelligence - BEFORE
+Source tree : C:\Users\User\omar435-baseline (commit ede132d)
+Workload    : POST /threats - create 500 indicators (fresh database per batch)
+Python      : 3.12.10 on win32; 5 timed batches after 1 warm-up batch
+
+Wall time per batch (s): 13.218, 13.254, 15.250, 17.286, 18.052
+Median wall time       : 15.250 s   CPU median: 10.359 s
+Responses              : 500 (HTTP [201])   output SHA-256: 1e89c2c04e66fa90
+
+--- cProfile (one batch, top 16 by cumulative time) ---
+         777657 function calls (772650 primitive calls) in 13.181 seconds
+   Ordered by: cumulative time
+   List reduced from 370 to 16 due to restriction <16>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.009    0.009   13.181   13.181 profile_service.py:81(run)
+      500    0.005    0.000   13.096    0.026 test.py:1168(post)
+      500    0.012    0.000   13.091    0.026 testing.py:204(open)
+      500    0.008    0.000   12.639    0.025 test.py:1062(open)
+      500    0.011    0.000   12.606    0.025 test.py:984(run_wsgi_app)
+      500    0.012    0.000   12.320    0.025 test.py:1230(run_wsgi_app)
+      500    0.010    0.000   12.259    0.025 app.py:1529(__call__)
+      500    0.008    0.000   12.250    0.024 app.py:1479(wsgi_app)
+      500    0.007    0.000   11.930    0.024 app.py:904(full_dispatch_request)
+      500    0.006    0.000   11.825    0.024 app.py:879(dispatch_request)
+      500    0.011    0.000   11.800    0.024 auth.py:115(wrapper)
+      500    0.014    0.000   11.552    0.023 routes.py:41(add_threat)
+      500    0.022    0.000   11.195    0.022 repository.py:61(add)
+     6000    0.017    0.000    8.526    0.001 {built-in method builtins.next}
+     3000    0.032    0.000    8.509    0.003 database.py:9(connect)
+     1500    0.011    0.000    4.319    0.003 contextlib.py:141(__exit__)
+
+--- cProfile (top 8 by own time) ---
+   Ordered by: internal time
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1500    4.051    0.003    4.051    0.003 {method 'commit' of 'sqlite3.Connection' objects}
+     1500    2.535    0.002    2.535    0.002 {method 'execute' of 'sqlite3.Connection' objects}
+     1500    2.402    0.002    2.498    0.002 {built-in method _sqlite3.connect}
+     1500    0.888    0.001    0.888    0.001 {built-in method nt.mkdir}
+     1500    0.348    0.000    0.348    0.000 {built-in method nt._path_exists}
+     1500    0.330    0.000    0.330    0.000 {built-in method nt._path_isdir}
+     1500    0.236    0.000    0.236    0.000 {method 'close' of 'sqlite3.Connection' objects}
+    98834    0.070    0.000    0.086    0.000 {built-in method builtins.isinstance}
+
+--- line_profiler: add_threat (one batch, times in ms) ---
+Total time: 11.0335 s
+File: C:\Users\User\omar435-baseline\services\threat_intelligence\routes.py
+Function: add_threat at line 41
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    41                                           @threats_bp.post("/threats")
+    42                                           @require_roles(*CAN_MODIFY)
+    43                                           def add_threat():
+    44       500        150.7      0.3      1.4      payload = read_json_object()
+    45       500          0.4      0.0      0.0      if payload is None:
+    46                                                   return error("Request body must be a JSON object", 400)
+    47       500          0.4      0.0      0.0      try:
+    48       500         56.2      0.1      0.5          threat = ThreatValidator.validate_new(payload)
+    49                                               except ValidationError as exc:
+    50                                                   return error("Invalid threat indicator", 400, exc.errors)
+    51                                           
+    52       500          0.4      0.0      0.0      try:
+    53       500      10637.5     21.3     96.4          created = _repository().add(threat)
+    54                                               except DuplicateThreatError as exc:
+    55                                                   return error(f"A '{threat['threat_type']}' indicator with value '{threat['threat_value']}' "
+    56                                                                "already exists", 409, {"existing_threat_id": exc.existing_id})
+    57                                           
+    58      1000         22.9      0.0      0.2      audit_event(THREAT_CREATED,
+    59      1000          3.0      0.0      0.0                  f"Threat #{created['threat_id']} added: {created['threat_type']} "
+    60       500          0.6      0.0      0.0                  f"'{created['threat_value']}' (severity {created['severity']}, source {created['source']})",
+    61       500         19.8      0.0      0.2                  INFORMATION, user_id=current_user_id())
+    62       500        141.6      0.3      1.3      return success(created, "Threat indicator added successfully", 201)
+
+--- line_profiler: ThreatRepository.add (one batch, times in ms) ---
+Total time: 10.6225 s
+File: C:\Users\User\omar435-baseline\services\threat_intelligence\repository.py
+Function: ThreatRepository.add at line 61
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    61                                               def add(self, threat):
+    62       500       1585.0      3.2     14.9          existing = self.find_by_indicator(threat["threat_type"], threat["threat_value"])
+    63       500          0.4      0.0      0.0          if existing:
+    64                                                       raise DuplicateThreatError(existing["threat_id"])
+    65       500          0.4      0.0      0.0          try:
+    66      1000       4959.4      5.0     46.7              with self._connect() as conn:
+    67      1000       1361.2      1.4     12.8                  cur = conn.execute(
+    68       500          0.5      0.0      0.0                      "INSERT INTO threats (threat_type, threat_value, description, severity, source, date_added) "
+    69                                                               "VALUES (?, ?, ?, ?, ?, ?)",
+    70      1000          1.2      0.0      0.0                      (threat["threat_type"], threat["threat_value"], threat["description"],
+    71       500         26.9      0.1      0.3                       threat["severity"], threat["source"], self._now()))
+    72       500          1.5      0.0      0.0                  new_id = cur.lastrowid
+    73                                                   except sqlite3.IntegrityError:
+    74                                                       # Two identical requests at the same moment: the UNIQUE constraint is the final guard
+    75                                                       existing = self.find_by_indicator(threat["threat_type"], threat["threat_value"])
+    76                                                       raise DuplicateThreatError(existing["threat_id"] if existing else None)
+    77       500       2686.1      5.4     25.3          return self.get_by_id(new_id)
+
+--- line_profiler: ThreatRepository.find_by_indicator (one batch, times in ms) ---
+Total time: 1.57996 s
+File: C:\Users\User\omar435-baseline\services\threat_intelligence\repository.py
+Function: ThreatRepository.find_by_indicator at line 55
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    55                                               def find_by_indicator(self, threat_type, threat_value):
+    56      1000       1087.2      1.1     68.8          with self._connect() as conn:
+    57      1500        487.3      0.3     30.8              row = conn.execute("SELECT * FROM threats WHERE threat_type = ? AND threat_value = ?",
+    58      1000          3.0      0.0      0.2                                 (threat_type, threat_value)).fetchone()
+    59       500          2.4      0.0      0.2          return self._to_dict(row)
+
+--- line_profiler: ThreatRepository.get_by_id (one batch, times in ms) ---
+Total time: 2.67857 s
+File: C:\Users\User\omar435-baseline\services\threat_intelligence\repository.py
+Function: ThreatRepository.get_by_id at line 84
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    84                                               def get_by_id(self, threat_id):
+    85      1000       2144.2      2.1     80.1          with self._connect() as conn:
+    86       500        525.6      1.1     19.6              row = conn.execute("SELECT * FROM threats WHERE threat_id = ?", (threat_id,)).fetchone()
+    87       500          8.8      0.0      0.3          return self._to_dict(row)
+
+--- memory ---
+memory_profiler peak RSS during one batch: 53.9 MiB (process before batch: 52.4 MiB)
+tracemalloc peak Python allocations      : 0.94 MiB
+
+RESULT BEFORE: median 15.250 s per batch, peak RSS 53.9 MiB, output SHA-256 1e89c2c04e66fa90
+
+Summary written to docs/omar/evidence/profile-threat_intelligence-before.json
+[exit code 0]
