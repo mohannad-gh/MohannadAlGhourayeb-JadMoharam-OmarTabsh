@@ -19,6 +19,7 @@ x-secret-env: &secret-env
 
 services:
   audit-logging:
+    init: true               # tini as PID 1 forwards SIGTERM, so docker stop is graceful
     build: {context: ., dockerfile: services/audit_logging/Dockerfile}
     image: omar-sprint2/audit_logging:2.0
     environment:
@@ -31,6 +32,7 @@ services:
     restart: unless-stopped
 
   threat-intelligence:
+    init: true               # tini as PID 1 forwards SIGTERM, so docker stop is graceful
     build: {context: ., dockerfile: services/threat_intelligence/Dockerfile}
     image: omar-sprint2/threat_intelligence:2.0
     environment:
@@ -48,6 +50,7 @@ services:
     restart: unless-stopped
 
   security-reports:
+    init: true               # tini as PID 1 forwards SIGTERM, so docker stop is graceful
     build: {context: ., dockerfile: services/security_reports/Dockerfile}
     image: omar-sprint2/security_reports:2.0
     environment:
@@ -73,6 +76,7 @@ services:
 
   # Demonstration-only external feed with synthetic indicators
   threat-feed:
+    init: true
     build: {context: ., dockerfile: scripts/omar/fixtures.Dockerfile}
     image: omar-sprint2/demo-fixtures:2.0
     ports: ["127.0.0.1:18080:8080"]

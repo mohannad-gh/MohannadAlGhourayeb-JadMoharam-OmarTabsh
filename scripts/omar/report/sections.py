@@ -250,26 +250,40 @@ def requirement_3(r, g):
              "The built images with their tags, IDs and sizes.")
     r.figure("docker-up", "All three services", "Req. 3 Docker", "docker compose up -d --wait",
              "Compose creates the network, the volumes and the containers and waits for the health checks.")
+    r.figure("docker-known-record", "Threat Intelligence", "Req. 3 Docker", "create the known demo record",
+             "A clearly identified demo record is created through the published port; it is used later to prove "
+             "persistence. Only the role is shown, never the Authorization header.")
     r.figure("docker-ps", "All three services", "Req. 3 Docker", "container status and port mappings",
              "docker compose ps: every container is running, the three services report (healthy), and each has a "
              "distinct host port bound to 127.0.0.1.")
     r.figure("docker-network", "All three services", "Req. 3 Docker", "network and service-name resolution",
              "The containers attached to omar-backend with their addresses, and DNS resolution of the service names "
              "from inside the security-reports container.")
-    r.figure("docker-service-calls", "All three services", "Req. 3 Docker", "service-to-service communication",
-             "One request through the published ports exercises the internal calls: creating a threat (15004) makes "
-             "Threat Intelligence send THREAT_CREATED to audit-logging:5005, which the audit search (15005) returns; "
-             "the threat report (15006) is computed by Security Reports calling threat-intelligence:5004.")
+    r.figure("docker-call-create", "Threat Intelligence", "Req. 3 Docker", "service-to-service call 1: create a threat",
+             "Creating a threat through the published port 15004. Inside the network, Threat Intelligence then sends a "
+             "THREAT_CREATED audit event to http://audit-logging:5005/logs using the service key.")
+    r.figure("docker-call-audit", "Security Audit Logging", "Req. 3 Docker", "service-to-service call 2: audit event received",
+             "Searching the Audit Logging container (15005) returns the THREAT_CREATED events that the Threat "
+             "Intelligence container sent over the omar-backend network.")
+    r.figure("docker-call-report", "Security Reports", "Req. 3 Docker", "service-to-service call 3: report from upstream",
+             "The threat report from the Security Reports container (15006) is computed from "
+             "http://threat-intelligence:5004/threats, reached by service name (see data_sources).")
     r.figure("docker-logs", "All three services", "Req. 3 Docker", "container logs",
              "docker compose logs shows the waitress start-up lines and one access-log line per request (method, "
              "path, status, duration; headers and query strings are never logged).")
     r.figure("docker-stop-start", "Threat Intelligence", "Req. 3 Docker", "stop and restart a container",
-             "docker compose stop threat-intelligence -> the container is Exited; docker compose start -> Up and "
-             "healthy again.")
-    r.figure("docker-persistence", "Threat Intelligence", "Req. 3 Docker", "persistence after docker compose down/up",
-             "The known record persistence-check.example is found, the whole project is removed with docker compose "
-             "down (containers and network deleted, named volumes kept) and started again; the same record with the "
-             "same threat_id and date_added is returned.")
+             "docker compose stop threat-intelligence -> Exited (143): with init: true, tini forwards SIGTERM and the "
+             "server stops in under a second (a first run without init ended with Exited (137) after the 10-second "
+             "kill timeout, which is why init was added); docker compose start -> Up and healthy again.")
+    r.figure("docker-persistence-before", "Threat Intelligence", "Req. 3 Docker", "persistence 1: known record before",
+             "The known demo record persistence-check.example (created right after start-up) is stored with "
+             "threat_id 1.")
+    r.figure("docker-persistence-down-up", "All three services", "Req. 3 Docker", "persistence 2: docker compose down and up",
+             "docker compose down deletes every container and the network; the named volumes are kept (volume list). "
+             "docker compose up -d --wait recreates the containers and waits until they are healthy.")
+    r.figure("docker-persistence", "Threat Intelligence", "Req. 3 Docker", "persistence 3: same record after recreation",
+             "The new Threat Intelligence container returns the same record with the same threat_id and date_added, "
+             "read from the threat-data volume.")
     r.figure("docker-secrets-check", "Threat Intelligence", "Req. 3 Docker", "no secrets in the image",
              "The image configuration contains no secret, the running container only receives *_FILE paths, and the "
              "secret files are mounted read-only under /run/secrets.")

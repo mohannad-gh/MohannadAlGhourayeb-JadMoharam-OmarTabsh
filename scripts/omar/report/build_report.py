@@ -55,8 +55,12 @@ def coverage_total(transcript):
 
 def main():
     from scripts.omar.report import sections
+    import sys
     report = Report(DOCS / "screenshots")
+    report.allow_missing = "--draft" in sys.argv
     sections.build(report, globals())
+    if report.missing:
+        print(f"DRAFT: {len(report.missing)} screenshots missing: {report.missing}")
     report.save(OUTPUT)
     print(f"Saved {OUTPUT.relative_to(ROOT)} with {report.figure_number} figures")
     unused = sorted({p.stem for p in (DOCS / 'screenshots').glob('*.png')} - set(report.used_figures))

@@ -1,0 +1,18 @@
+C:\Users\User\omar435> python -m scripts.omar.demo_request POST http://127.0.0.1:15004/threats --role admin --json "{\"threat_type\": \"Domain\", \"threat_value\": \"persistence-check.example\", \"description\": \"Known record used to prove persistence across restarts\", \"severity\": \"High\", \"source\": \"Omar Tabsh Docker demo\"}"
+POST http://127.0.0.1:15004/threats  (role: admin; Authorization header not shown)
+HTTP 201 CREATED  Retry-After: -
+{
+  "status": "success",
+  "message": "Threat indicator added successfully",
+  "data": {
+    "threat_id": 1,
+    "threat_type": "Domain",
+    "threat_value": "persistence-check.example",
+    "description": "Known record used to prove persistence across restarts",
+    "severity": "High",
+    "source": "Omar Tabsh Docker demo",
+    "date_added": "2026-12-04 18:52:38",
+    "last_updated": null
+  }
+}
+[exit code 0]

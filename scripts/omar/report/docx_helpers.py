@@ -23,6 +23,8 @@ class Report:
         self.screenshots = Path(screenshots_dir)
         self.figure_number = 0
         self.used_figures = []
+        self.allow_missing = False
+        self.missing = []
         section = self.doc.sections[0]
         section.page_height, section.page_width = Cm(29.7), Cm(21.0)
         for side in ("left_margin", "right_margin"):
@@ -148,7 +150,11 @@ class Report:
         """Explanation, then the screenshot, then the caption - all together."""
         path = self.screenshots / f"{name}.png"
         if not path.exists():
-            raise FileNotFoundError(f"missing screenshot {path}")
+            if not self.allow_missing:
+                raise FileNotFoundError(f"missing screenshot {path}")
+            self.missing.append(name)
+            self.p(f"[DRAFT - screenshot {name} not captured yet]", italic=True)
+            return None
         if explanation:
             self.p(explanation).paragraph_format.keep_with_next = True
         with Image.open(path) as image:

@@ -1,0 +1,29 @@
+C:\Users\User\omar435\services\threat_intelligence> make test
+cd ../.. && python -m pytest tests/test_threat_intelligence.py tests/omar_sprint2/test_threat_intelligence_sprint2.py -p no:cacheprovider --cov=services.threat_intelligence --cov-report=term-missing --junitxml=services/threat_intelligence/pytest-report.xml
+=============================================================== test session starts ===============================================================
+platform win32 -- Python 3.12.10, pytest-8.3.4, pluggy-1.7.0
+rootdir: C:\Users\User\omar435
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 74 items
+
+tests\test_threat_intelligence.py ..........................                                                                                 [ 35%]
+tests\omar_sprint2\test_threat_intelligence_sprint2.py ................................................                                      [100%]
+
+---------------------------- generated xml file: C:\Users\User\omar435\services\threat_intelligence\pytest-report.xml -----------------------------
+================================================================= tests coverage ==================================================================
+________________________________________________ coverage: platform win32, python 3.12.10-final-0 _________________________________________________
+
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+services\threat_intelligence\__init__.py          0      0   100%
+services\threat_intelligence\app.py              26      1    96%   50
+services\threat_intelligence\feed.py            101      7    93%   138-139, 143-146, 151
+services\threat_intelligence\feed_routes.py      44      0   100%
+services\threat_intelligence\models.py          131      5    96%   48, 60, 74, 77, 163
+services\threat_intelligence\repository.py      100      6    94%   56-59, 100-103
+services\threat_intelligence\routes.py          112      5    96%   94-95, 128, 135, 158
+---------------------------------------------------------------------------
+TOTAL                                           514     24    95%
+=============================================================== 74 passed in 13.53s ===============================================================
+[exit code 0]
