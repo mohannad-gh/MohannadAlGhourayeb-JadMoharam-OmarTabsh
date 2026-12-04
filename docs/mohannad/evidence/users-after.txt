@@ -1,0 +1,81 @@
+macOS-26.6.2-arm64-arm-64bit-Mach-O 3.13.12 users after /users/demo
+Five batches of 100 requests (ms): [32.3, 31.85, 32.21, 32.8, 32.27] median: 32.27
+         224202 function calls (223202 primitive calls) in 0.086 seconds
+
+   Ordered by: cumulative time
+   List reduced from 599 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.086    0.086 profile_service.py:65(workload)
+      100    0.000    0.000    0.086    0.001 test.py:1163(get)
+      100    0.000    0.000    0.086    0.001 testing.py:204(open)
+      100    0.000    0.000    0.076    0.001 test.py:1062(open)
+      100    0.000    0.000    0.075    0.001 test.py:984(run_wsgi_app)
+      100    0.000    0.000    0.068    0.001 test.py:1230(run_wsgi_app)
+      100    0.000    0.000    0.066    0.001 app.py:1529(__call__)
+      100    0.000    0.000    0.066    0.001 app.py:1479(wsgi_app)
+      100    0.000    0.000    0.052    0.001 app.py:904(full_dispatch_request)
+      100    0.000    0.000    0.042    0.000 app.py:879(dispatch_request)
+      100    0.000    0.000    0.041    0.000 view_decorators.py:165(decorator)
+      100    0.000    0.000    0.025    0.000 app.py:453(get_user_by_username)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.045878 s
+File: /var/folders/xf/099txx4j1q7gbl0rcw26z5th0000gn/T/tmpffmo20ue/app.py
+Function: get_user_by_username at line 453
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   453                                           @app.route("/users/<string:username>", methods=["GET"])
+   454                                           @jwt_required()
+   455                                           def get_user_by_username(username):
+   456                                           
+   457                                               # Identify the authenticated user
+   458       100     689000.0   6890.0      1.5      current_user_id = int(get_jwt_identity())
+   459       100   39297000.0 392970.0     85.7      current_user = db.session.get(User, current_user_id)
+   460                                           
+   461       100     153000.0   1530.0      0.3      if not current_user or current_user.account_status != "Active":
+   462                                                   return jsonify({
+   463                                                       "message": "Account is not active"
+   464                                                   }), 403
+   465                                           
+   466                                               # Check permissions before looking up the target
+   467       100     126000.0   1260.0      0.3      if current_user.role not in ["Security Administrator", "Auditor"]:
+   468       100     205000.0   2050.0      0.4          if current_user.role != "Regular User" or current_user.username != username:
+   469                                                       return jsonify({
+   470                                                           "message": "You do not have permission to view this user"
+   471                                                       }), 403
+   472                                           
+   473                                               # Search for user by username
+   474       100     104000.0   1040.0      0.2      user = current_user if current_user.username == username else User.query.filter_by(username=username).first()
+   475                                           
+   476       100      20000.0    200.0      0.0      if not user:
+   477                                                   return jsonify({
+   478                                                       "message": "User not found"
+   479                                                   }), 404
+   480                                           
+   481                                               # Never expose passwords or password hashes
+   482       300    4081000.0  13603.3      8.9      return jsonify({
+   483       100      18000.0    180.0      0.0          "message": "User retrieved successfully",
+   484       100      36000.0    360.0      0.1          "user": {
+   485       100     107000.0   1070.0      0.2              "user_id": user.id,
+   486       100     106000.0   1060.0      0.2              "full_name": user.full_name,
+   487       100      98000.0    980.0      0.2              "username": user.username,
+   488       100      98000.0    980.0      0.2              "email": user.email,
+   489       100     104000.0   1040.0      0.2              "department": user.department,
+   490       100      98000.0    980.0      0.2              "role": user.role,
+   491       100      98000.0    980.0      0.2              "account_status": user.account_status,
+   492                                                       "created_date": (
+   493       100     206000.0   2060.0      0.4                  user.created_date.isoformat()
+   494       100     107000.0   1070.0      0.2                  if user.created_date else None
+   495                                                       ),
+   496                                                       "last_login_date": (
+   497                                                           user.last_login_date.isoformat()
+   498       100     110000.0   1100.0      0.2                  if user.last_login_date else None
+   499                                                       )
+   500                                                   }
+   501       100      17000.0    170.0      0.0      }), 200
+
+RSS MiB: start 70.94 peak 71.17 delta 0.23

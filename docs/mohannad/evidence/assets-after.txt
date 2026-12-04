@@ -1,0 +1,153 @@
+SQLite plan: [(3, 0, 60, 'SEARCH assets USING INDEX ix_assets_owner (owner_id=?)')]
+macOS-26.6.2-arm64-arm-64bit-Mach-O 3.13.12 assets after /assets/search?owner_id=9900
+Five batches of 100 requests (ms): [72.6, 34.74, 33.4, 33.59, 32.23] median: 33.59
+         213102 function calls (211502 primitive calls) in 0.080 seconds
+
+   Ordered by: cumulative time
+   List reduced from 611 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.080    0.080 profile_service.py:65(workload)
+      100    0.000    0.000    0.080    0.001 test.py:1163(get)
+      100    0.000    0.000    0.079    0.001 testing.py:204(open)
+      100    0.000    0.000    0.070    0.001 test.py:1062(open)
+      100    0.000    0.000    0.070    0.001 test.py:984(run_wsgi_app)
+      100    0.000    0.000    0.062    0.001 test.py:1230(run_wsgi_app)
+      100    0.000    0.000    0.060    0.001 app.py:1529(__call__)
+      100    0.000    0.000    0.060    0.001 app.py:1479(wsgi_app)
+      100    0.000    0.000    0.048    0.000 app.py:904(full_dispatch_request)
+      100    0.000    0.000    0.047    0.000 app.py:879(dispatch_request)
+      100    0.000    0.000    0.046    0.000 view_decorators.py:165(decorator)
+      100    0.001    0.000    0.030    0.000 app.py:304(search_assets)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.054912 s
+File: /var/folders/xf/099txx4j1q7gbl0rcw26z5th0000gn/T/tmpsy2fozpz/app.py
+Function: search_assets at line 304
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   304                                           @app.route("/assets/search", methods=["GET"])
+   305                                           @jwt_required()
+   306                                           def search_assets():
+   307                                           
+   308       100     418000.0   4180.0      0.8      if not role_can_view_assets():
+   309                                                   return jsonify({
+   310                                                       "message": "You do not have permission to search assets"
+   311                                                   }), 403
+   312                                           
+   313       100      38000.0    380.0      0.1      allowed_filters = {
+   314                                                   "asset_name",
+   315                                                   "asset_type",
+   316                                                   "department",
+   317                                                   "criticality",
+   318                                                   "status",
+   319                                                   "owner_id"
+   320                                               }
+   321                                           
+   322                                               # Check for unsupported search parameters
+   323       200    1740000.0   8700.0      3.2      for key in request.args:
+   324       100      21000.0    210.0      0.0          if key not in allowed_filters:
+   325                                                       return jsonify({
+   326                                                           "message": f"Unsupported search filter: {key}"
+   327                                                       }), 400
+   328                                           
+   329       100     367000.0   3670.0      0.7      if not request.args:
+   330                                                   return jsonify({
+   331                                                       "message": "At least one search filter is required"
+   332                                                   }), 400
+   333                                           
+   334       100    4182000.0  41820.0      7.6      query = Asset.query
+   335                                           
+   336                                               # Partial, case-insensitive asset name search
+   337       100     375000.0   3750.0      0.7      if "asset_name" in request.args:
+   338                                                   name = request.args.get("asset_name", "").strip()
+   339                                           
+   340                                                   if not name:
+   341                                                       return jsonify({
+   342                                                           "message": "asset_name cannot be empty"
+   343                                                       }), 400
+   344                                           
+   345                                                   query = query.filter(
+   346                                                       Asset.asset_name.ilike(f"%{name}%")
+   347                                                   )
+   348                                           
+   349                                               # Filter by asset type
+   350       100     335000.0   3350.0      0.6      if "asset_type" in request.args:
+   351                                                   asset_type = request.args["asset_type"].strip()
+   352                                           
+   353                                                   if not asset_type:
+   354                                                       return jsonify({
+   355                                                           "message": "asset_type cannot be empty"
+   356                                                       }), 400
+   357                                           
+   358                                                   query = query.filter(
+   359                                                       Asset.asset_type.ilike(asset_type)
+   360                                                   )
+   361                                           
+   362                                               # Filter by department
+   363       100     328000.0   3280.0      0.6      if "department" in request.args:
+   364                                                   department = request.args["department"].strip()
+   365                                           
+   366                                                   if not department:
+   367                                                       return jsonify({
+   368                                                           "message": "department cannot be empty"
+   369                                                       }), 400
+   370                                           
+   371                                                   query = query.filter(
+   372                                                       Asset.department.ilike(department)
+   373                                                   )
+   374                                           
+   375                                               # Filter by criticality
+   376       100     323000.0   3230.0      0.6      if "criticality" in request.args:
+   377                                                   criticality = request.args["criticality"]
+   378                                           
+   379                                                   if criticality not in ALLOWED_CRITICALITY:
+   380                                                       return jsonify({
+   381                                                           "message": "Invalid criticality level"
+   382                                                       }), 400
+   383                                           
+   384                                                   query = query.filter_by(criticality=criticality)
+   385                                           
+   386                                               # Filter by status
+   387       100     322000.0   3220.0      0.6      if "status" in request.args:
+   388                                                   status = request.args["status"]
+   389                                           
+   390                                                   if status not in ALLOWED_STATUSES:
+   391                                                       return jsonify({
+   392                                                           "message": "Invalid asset status"
+   393                                                       }), 400
+   394                                           
+   395                                                   query = query.filter_by(status=status)
+   396                                           
+   397                                               # Filter by owner
+   398       100     324000.0   3240.0      0.6      if "owner_id" in request.args:
+   399       100     429000.0   4290.0      0.8          raw_id = request.args["owner_id"]
+   400                                           
+   401       100      20000.0    200.0      0.0          try:
+   402       100      24000.0    240.0      0.0              owner_id = int(raw_id)
+   403                                           
+   404       100      25000.0    250.0      0.0              if owner_id <= 0:
+   405                                                           raise ValueError
+   406                                           
+   407                                                   except ValueError:
+   408                                                       return jsonify({
+   409                                                           "message": "owner_id must be a positive integer"
+   410                                                       }), 400
+   411                                           
+   412       100    7206000.0  72060.0     13.1          query = query.filter_by(owner_id=owner_id)
+   413                                           
+   414                                               # Execute search
+   415       100   33339000.0 333390.0     60.7      assets = query.order_by(Asset.id).all()
+   416                                           
+   417       300    3821000.0  12736.7      7.0      return jsonify({
+   418       100      20000.0    200.0      0.0          "message": "Asset search completed successfully",
+   419       100      24000.0    240.0      0.0          "total_results": len(assets),
+   420       200      35000.0    175.0      0.1          "assets": [
+   421       200    1185000.0   5925.0      2.2              asset_to_dict(asset) for asset in assets
+   422                                                   ]
+   423       100      11000.0    110.0      0.0      }), 200
+
+RSS MiB: start 73.58 peak 73.72 delta 0.14

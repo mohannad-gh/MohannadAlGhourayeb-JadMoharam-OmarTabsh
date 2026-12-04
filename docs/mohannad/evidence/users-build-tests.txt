@@ -1,0 +1,36 @@
+pyb
+PyBuilder version 0.13.25
+Build started at 2026-12-04 18:02:27
+------------------------------------------------------------
+[INFO]  Building users version 2.0
+[INFO]  Executing build in /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/users
+[INFO]  Going to execute task package
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: users
+             Version: 2.0
+      Base directory: /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/users
+        Environments: 
+               Tasks: package [1 ms]
+Build finished at 2026-12-04 18:02:27
+Build took 0 seconds (614 ms)
+python -m zipfile -l target/users.zip
+File Name                                             Modified             Size
+app.py                                         2026-12-04 18:01:30        13999
+models.py                                      2026-12-04 18:00:22          871
+requirements.txt                               2026-12-04 18:01:30          141
+Dockerfile                                     2026-12-04 18:01:30          363
+python -m pytest -q tests --cov=app --cov=models --cov-report=term-missing
+.....                                                                    [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.12-final-0 _______________
+
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+app.py        196     77    61%   40, 61, 78-79, 92, 110, 124, 133, 138, 148, 169-171, 195, 208, 227, 257-329, 347-385, 405, 462, 469, 509
+models.py      15      0   100%
+-----------------------------------------
+TOTAL         211     77    64%
+5 passed in 11.79s

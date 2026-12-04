@@ -1,0 +1,36 @@
+pyb
+PyBuilder version 0.13.25
+Build started at 2026-12-04 18:02:40
+------------------------------------------------------------
+[INFO]  Building assets version 2.0
+[INFO]  Executing build in /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/assets
+[INFO]  Going to execute task package
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: assets
+             Version: 2.0
+      Base directory: /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/assets
+        Environments: 
+               Tasks: package [1 ms]
+Build finished at 2026-12-04 18:02:41
+Build took 0 seconds (522 ms)
+python -m zipfile -l target/assets.zip
+File Name                                             Modified             Size
+app.py                                         2026-12-04 18:01:30        14769
+models.py                                      2026-12-04 18:00:22          858
+requirements.txt                               2026-12-04 18:01:30          101
+Dockerfile                                     2026-12-04 18:01:30          364
+python -m pytest -q tests --cov=app --cov=models --cov-report=term-missing
+....                                                                     [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.12-final-0 _______________
+
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+app.py        243     81    67%   24, 45, 62-63, 117, 120, 123, 136, 141, 150, 158, 161, 164-168, 171-180, 210, 227, 247, 262-264, 309, 325, 330, 338-345, 351-358, 364-371, 377-384, 388-395, 405-408, 436, 447, 463, 470, 478, 481-492, 495, 501, 504, 507, 510-512, 520-522, 542, 549, 560-562, 578
+models.py      14      0   100%
+-----------------------------------------
+TOTAL         257     81    68%
+4 passed in 5.55s

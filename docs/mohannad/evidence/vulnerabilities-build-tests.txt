@@ -1,0 +1,36 @@
+pyb
+PyBuilder version 0.13.25
+Build started at 2026-12-04 18:02:47
+------------------------------------------------------------
+[INFO]  Building vulnerabilities version 2.0
+[INFO]  Executing build in /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/vulnerabilities
+[INFO]  Going to execute task package
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: vulnerabilities
+             Version: 2.0
+      Base directory: /Users/mohannadghourayeb/Documents/ChatGPT/435/sprint2/services/vulnerabilities
+        Environments: 
+               Tasks: package [1 ms]
+Build finished at 2026-12-04 18:02:47
+Build took 0 seconds (502 ms)
+python -m zipfile -l target/vulnerabilities.zip
+File Name                                             Modified             Size
+app.py                                         2026-12-04 18:01:30        16458
+models.py                                      2026-12-04 18:00:22         1182
+requirements.txt                               2026-12-04 18:01:30          101
+Dockerfile                                     2026-12-04 18:01:30          373
+python -m pytest -q tests --cov=app --cov=models --cov-report=term-missing
+....                                                                     [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.12-final-0 _______________
+
+Name        Stmts   Miss  Cover   Missing
+-----------------------------------------
+app.py        255    114    55%   26, 47, 64-65, 141, 144, 147, 159, 164, 167, 171, 175, 178-182, 186, 191, 194, 207-208, 216, 233, 250, 273, 293-295, 341-435, 454, 465, 480-552, 568, 575, 587-589, 606
+models.py      16      0   100%
+-----------------------------------------
+TOTAL         271    114    58%
+4 passed in 5.56s

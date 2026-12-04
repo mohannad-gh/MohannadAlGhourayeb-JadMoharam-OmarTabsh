@@ -1,0 +1,138 @@
+SQLite plan: [(3, 0, 61, 'SEARCH vulnerabilities USING INDEX ix_vulnerabilities_asset_cve (asset_id=? AND cve_id=?)')]
+macOS-26.6.2-arm64-arm-64bit-Mach-O 3.13.12 vulnerabilities after /vulnerabilities/search?asset_id=9900&cve_id=CVE-2026-1234
+Five batches of 100 requests (ms): [30.96, 31.11, 31.35, 29.66, 32.47] median: 31.11
+         226702 function calls (224502 primitive calls) in 0.086 seconds
+
+   Ordered by: cumulative time
+   List reduced from 614 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.086    0.086 profile_service.py:65(workload)
+      100    0.000    0.000    0.085    0.001 test.py:1163(get)
+      100    0.000    0.000    0.085    0.001 testing.py:204(open)
+      100    0.000    0.000    0.076    0.001 test.py:1062(open)
+      100    0.000    0.000    0.075    0.001 test.py:984(run_wsgi_app)
+      100    0.000    0.000    0.067    0.001 test.py:1230(run_wsgi_app)
+      100    0.000    0.000    0.066    0.001 app.py:1529(__call__)
+      100    0.000    0.000    0.066    0.001 app.py:1479(wsgi_app)
+      100    0.000    0.000    0.054    0.001 app.py:904(full_dispatch_request)
+      100    0.000    0.000    0.052    0.001 app.py:879(dispatch_request)
+      100    0.000    0.000    0.052    0.001 view_decorators.py:165(decorator)
+      100    0.001    0.000    0.036    0.000 app.py:337(search_vulnerabilities)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.064322 s
+File: /var/folders/xf/099txx4j1q7gbl0rcw26z5th0000gn/T/tmphfpmkuja/app.py
+Function: search_vulnerabilities at line 337
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   337                                           @app.route("/vulnerabilities/search", methods=["GET"])
+   338                                           @jwt_required()
+   339                                           def search_vulnerabilities():
+   340                                           
+   341       100     422000.0   4220.0      0.7      if not role_can_view_vulnerabilities():
+   342                                                   return jsonify({
+   343                                                       "message": "You do not have permission to search vulnerabilities"
+   344                                                   }), 403
+   345                                           
+   346       100      40000.0    400.0      0.1      allowed_filters = {
+   347                                                   "title",
+   348                                                   "cve_id",
+   349                                                   "asset_id",
+   350                                                   "severity",
+   351                                                   "status"
+   352                                               }
+   353                                           
+   354       100    2148000.0  21480.0      3.3      if not request.args:
+   355                                                   return jsonify({
+   356                                                       "message": "At least one search filter is required"
+   357                                                   }), 400
+   358                                           
+   359       300     470000.0   1566.7      0.7      for field in request.args:
+   360       200      38000.0    190.0      0.1          if field not in allowed_filters:
+   361                                                       return jsonify({
+   362                                                           "message": f"Unsupported search filter: {field}"
+   363                                                       }), 400
+   364                                           
+   365       200     928000.0   4640.0      1.4          if len(request.args.getlist(field)) > 1:
+   366                                                       return jsonify({
+   367                                                           "message": f"Duplicate search filter: {field}"
+   368                                                       }), 400
+   369                                           
+   370       100    4194000.0  41940.0      6.5      query = Vulnerability.query
+   371                                           
+   372                                               # Partial title search
+   373       100     369000.0   3690.0      0.6      if "title" in request.args:
+   374                                                   title = request.args["title"].strip()
+   375                                           
+   376                                                   if not title:
+   377                                                       return jsonify({
+   378                                                           "message": "title cannot be empty"
+   379                                                       }), 400
+   380                                           
+   381                                                   query = query.filter(
+   382                                                       Vulnerability.title.ilike(f"%{title}%")
+   383                                                   )
+   384                                           
+   385                                               # CVE ID search
+   386       100     336000.0   3360.0      0.5      if "cve_id" in request.args:
+   387       100     446000.0   4460.0      0.7          cve_id = request.args["cve_id"].strip().upper()
+   388                                           
+   389       100      68000.0    680.0      0.1          if not cve_id or not CVE_PATTERN.fullmatch(cve_id):
+   390                                                       return jsonify({
+   391                                                           "message": "Invalid CVE ID format"
+   392                                                       }), 400
+   393                                           
+   394       100    6900000.0  69000.0     10.7          query = query.filter_by(cve_id=cve_id)
+   395                                           
+   396                                               # Affected asset search
+   397       100     372000.0   3720.0      0.6      if "asset_id" in request.args:
+   398       100      13000.0    130.0      0.0          try:
+   399       100     449000.0   4490.0      0.7              asset_id = int(request.args["asset_id"])
+   400                                           
+   401       100      26000.0    260.0      0.0              if asset_id <= 0:
+   402                                                           raise ValueError
+   403                                           
+   404                                                   except ValueError:
+   405                                                       return jsonify({
+   406                                                           "message": "asset_id must be a positive integer"
+   407                                                       }), 400
+   408                                           
+   409       100    6322000.0  63220.0      9.8          query = query.filter_by(asset_id=asset_id)
+   410                                           
+   411                                               # Severity search
+   412       100     363000.0   3630.0      0.6      if "severity" in request.args:
+   413                                                   severity = request.args["severity"].strip()
+   414                                           
+   415                                                   if severity not in ALLOWED_SEVERITIES:
+   416                                                       return jsonify({
+   417                                                           "message": "Invalid severity level"
+   418                                                       }), 400
+   419                                           
+   420                                                   query = query.filter_by(severity=severity)
+   421                                           
+   422                                               # Remediation status search
+   423       100     326000.0   3260.0      0.5      if "status" in request.args:
+   424                                                   status = request.args["status"].strip()
+   425                                           
+   426                                                   if status not in ALLOWED_STATUSES:
+   427                                                       return jsonify({
+   428                                                           "message": "Invalid vulnerability status"
+   429                                                       }), 400
+   430                                           
+   431                                                   query = query.filter_by(status=status)
+   432                                           
+   433       100   34550000.0 345500.0     53.7      results = query.order_by(Vulnerability.id).all()
+   434                                           
+   435       300    3959000.0  13196.7      6.2      return jsonify({
+   436       100      17000.0    170.0      0.0          "message": "Vulnerability search completed successfully",
+   437       100      20000.0    200.0      0.0          "total_results": len(results),
+   438       200      34000.0    170.0      0.1          "vulnerabilities": [
+   439       200    1497000.0   7485.0      2.3              vulnerability_to_dict(v) for v in results
+   440                                                   ]
+   441       100      15000.0    150.0      0.0      }), 200
+
+RSS MiB: start 74.02 peak 74.16 delta 0.14

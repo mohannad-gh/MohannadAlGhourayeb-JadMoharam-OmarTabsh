@@ -1,0 +1,315 @@
+ Image eece435mohs2-vulnerabilities Building 
+ Image eece435mohs2-users Building 
+ Image eece435mohs2-assets Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.68kB 0.0s done
+#1 DONE 0.0s
+
+#2 [assets internal] load build definition from Dockerfile
+#2 transferring dockerfile: 403B 0.0s done
+#2 DONE 0.0s
+
+#3 [users internal] load build definition from Dockerfile
+#3 transferring dockerfile: 402B 0.0s done
+#3 DONE 0.0s
+
+#4 [vulnerabilities internal] load build definition from Dockerfile
+#4 transferring dockerfile: 412B 0.0s done
+#4 DONE 0.0s
+
+#5 [vulnerabilities internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 3.9s
+
+#6 [assets internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [vulnerabilities internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [users internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [assets internal] load build context
+#9 transferring context: 15.85kB done
+#9 DONE 0.0s
+
+#10 [users internal] load build context
+#10 transferring context: 15.13kB done
+#10 DONE 0.0s
+
+#11 [vulnerabilities internal] load build context
+#11 transferring context: 17.86kB done
+#11 DONE 0.0s
+
+#12 [users 1/5] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#12 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#12 sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6af2ae3e011d30b85 0B / 246B 0.2s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 0B / 11.86MB 0.2s
+#12 sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6af2ae3e011d30b85 246B / 246B 0.2s done
+#12 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 0B / 1.27MB 0.3s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 1.05MB / 11.86MB 2.0s
+#12 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 1.05MB / 1.27MB 2.9s
+#12 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 1.27MB / 1.27MB 3.1s done
+#12 sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 1.27MB / 1.27MB 3.1s done
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 2.10MB / 11.86MB 3.5s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 2.10MB / 30.20MB 3.9s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 3.15MB / 11.86MB 4.8s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 4.19MB / 11.86MB 6.2s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 4.19MB / 30.20MB 6.0s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 5.24MB / 11.86MB 7.2s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 6.29MB / 30.20MB 7.8s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 6.29MB / 11.86MB 8.3s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 7.34MB / 11.86MB 9.5s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 8.39MB / 30.20MB 9.9s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 8.39MB / 11.86MB 10.4s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 9.44MB / 11.86MB 11.3s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 10.49MB / 30.20MB 11.4s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 10.49MB / 11.86MB 12.5s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 12.58MB / 30.20MB 13.2s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 11.53MB / 11.86MB 13.5s
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 11.86MB / 11.86MB 13.8s done
+#12 sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 11.86MB / 11.86MB 13.8s done
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 14.68MB / 30.20MB 14.9s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 16.78MB / 30.20MB 16.7s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 18.87MB / 30.20MB 18.6s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 20.97MB / 30.20MB 20.3s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 23.07MB / 30.20MB 21.5s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 25.17MB / 30.20MB 23.1s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 27.26MB / 30.20MB 24.6s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 29.36MB / 30.20MB 28.1s
+#12 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 29.0s done
+#12 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#12 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#12 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#12 extracting sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161bbd37954fb861ee0 0.0s done
+#12 extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb
+#12 extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 0.2s done
+#12 extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc24569acc6006a15eb 0.2s done
+#12 extracting sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6af2ae3e011d30b85 done
+#12 DONE 29.7s
+
+#13 [users 2/5] WORKDIR /srv
+#13 DONE 0.2s
+
+#14 [users 3/5] COPY requirements.txt .
+#14 DONE 0.0s
+
+#15 [assets 3/5] COPY requirements.txt .
+#15 DONE 0.0s
+
+#16 [assets 4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home service && mkdir /data && chown service /data
+#16 1.617 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#16 1.885   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#16 2.158 Collecting Flask-JWT-Extended==4.7.1 (from -r requirements.txt (line 2))
+#16 2.243   Downloading Flask_JWT_Extended-4.7.1-py2.py3-none-any.whl.metadata (3.8 kB)
+#16 2.346 Collecting Flask-SQLAlchemy==3.1.1 (from -r requirements.txt (line 3))
+#16 2.441   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#16 2.555 Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 4))
+#16 2.628   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#16 2.786 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 5))
+#16 2.869   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#16 2.962 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 3.046   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#16 3.242 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 3.341   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#16 3.456 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 3.561   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#16 3.668 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 3.754   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#16 4.023 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 4.104   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#16 4.309 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#16 4.390   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#16 4.503 Collecting PyJWT<3.0,>=2.0 (from Flask-JWT-Extended==4.7.1->-r requirements.txt (line 2))
+#16 4.582   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#16 5.565 Collecting sqlalchemy>=2.0.16 (from Flask-SQLAlchemy==3.1.1->-r requirements.txt (line 3))
+#16 5.664   Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+#16 5.789 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 5))
+#16 5.878   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#16 5.996 Collecting typing-extensions>=4.6.0 (from sqlalchemy>=2.0.16->Flask-SQLAlchemy==3.1.1->-r requirements.txt (line 3))
+#16 6.075   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#16 6.161 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#16 6.414 Downloading Flask_JWT_Extended-4.7.1-py2.py3-none-any.whl (22 kB)
+#16 6.522 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#16 6.597 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#16 6.732 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#16 6.818 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#16 6.917 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#16 7.009 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#16 7.191 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#16 7.345 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#16 7.614 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#16 7.702 Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.6 MB)
+#16 ...
+
+#17 [users 4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home service && mkdir /data && chown service /data
+#17 1.643 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#17 1.930   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#17 2.157 Collecting Flask-JWT-Extended==4.7.1 (from -r requirements.txt (line 2))
+#17 2.242   Downloading Flask_JWT_Extended-4.7.1-py2.py3-none-any.whl.metadata (3.8 kB)
+#17 2.345 Collecting Flask-SQLAlchemy==3.1.1 (from -r requirements.txt (line 3))
+#17 2.441   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#17 2.555 Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 4))
+#17 2.642   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#17 2.786 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 5))
+#17 2.872   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#17 2.989 Collecting Flask-Bcrypt==1.0.1 (from -r requirements.txt (line 6))
+#17 3.149   Downloading Flask_Bcrypt-1.0.1-py3-none-any.whl.metadata (2.6 kB)
+#17 3.262 Collecting Flask-Limiter==3.12 (from -r requirements.txt (line 7))
+#17 3.347   Downloading flask_limiter-3.12-py3-none-any.whl.metadata (6.3 kB)
+#17 3.454 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 3.561   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#17 3.670 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 3.754   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#17 3.867 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 3.963   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#17 4.060 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 4.196   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#17 4.395 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 4.484   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#17 4.596 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#17 4.736   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#17 4.890 Collecting PyJWT<3.0,>=2.0 (from Flask-JWT-Extended==4.7.1->-r requirements.txt (line 2))
+#17 5.013   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#17 6.027 Collecting sqlalchemy>=2.0.16 (from Flask-SQLAlchemy==3.1.1->-r requirements.txt (line 3))
+#17 6.109   Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+#17 6.342 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 5))
+#17 6.427   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#17 6.573 Collecting bcrypt>=3.1.1 (from Flask-Bcrypt==1.0.1->-r requirements.txt (line 6))
+#17 6.649   Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_aarch64.whl.metadata (6.2 kB)
+#17 6.817 Collecting limits>=3.13 (from Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 6.917   Downloading limits-5.8.0-py3-none-any.whl.metadata (10 kB)
+#17 7.013 Collecting ordered-set<5,>4 (from Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 7.124   Downloading ordered_set-4.1.0-py3-none-any.whl.metadata (5.3 kB)
+#17 7.242 Collecting rich<14,>=12 (from Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 7.368   Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+#17 7.658 Collecting markdown-it-py>=2.2.0 (from rich<14,>=12->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 7.746   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#17 7.963 Collecting pygments<3.0.0,>=2.13.0 (from rich<14,>=12->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 8.055   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#17 8.158 Collecting deprecated>=1.2 (from limits>=3.13->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 8.266   Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+#17 8.432 Collecting typing-extensions (from limits>=3.13->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 8.549   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#17 9.472 Collecting wrapt<3,>=1.16 (from deprecated>=1.2->limits>=3.13->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 9.611   Downloading wrapt-2.5.2-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (7.6 kB)
+#17 9.718 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14,>=12->Flask-Limiter==3.12->-r requirements.txt (line 7))
+#17 9.828   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#17 9.928 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#17 10.12 Downloading Flask_JWT_Extended-4.7.1-py2.py3-none-any.whl (22 kB)
+#17 10.23 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#17 10.32 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#17 10.52 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#17 10.65 Downloading Flask_Bcrypt-1.0.1-py3-none-any.whl (6.0 kB)
+#17 10.83 Downloading flask_limiter-3.12-py3-none-any.whl (28 kB)
+#17 10.93 Downloading ordered_set-4.1.0-py3-none-any.whl (7.6 kB)
+#17 11.05 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#17 11.30 Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+#17 11.77 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#17 13.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 731.4 kB/s  0:00:01
+#17 13.67 Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_aarch64.whl (265 kB)
+#17 13.98 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#17 ...
+
+#16 [assets 4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home service && mkdir /data && chown service /data
+#16 14.08    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 704.1 kB/s  0:00:06
+#16 14.21 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#16 14.33 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#16 14.70 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#16 14.92 Installing collected packages: typing-extensions, python-dotenv, PyJWT, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, sqlalchemy, jinja2, gunicorn, Flask, Flask-SQLAlchemy, Flask-JWT-Extended
+#16 15.94 
+#16 15.94 Successfully installed Flask-3.1.3 Flask-JWT-Extended-4.7.1 Flask-SQLAlchemy-3.1.1 PyJWT-2.15.1 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 python-dotenv-1.0.1 sqlalchemy-2.1.9 typing-extensions-4.16.0 werkzeug-3.1.9
+#16 15.94 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 15.94 
+#16 15.94 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#16 15.94 [notice] To update, run: pip install --upgrade pip
+#16 DONE 16.1s
+
+#18 [vulnerabilities 4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home service && mkdir /data && chown service /data
+#18 CACHED
+
+#19 [vulnerabilities 3/5] COPY requirements.txt .
+#19 CACHED
+
+#20 [assets 5/5] COPY app.py models.py ./
+#20 DONE 0.0s
+
+#21 [vulnerabilities 5/5] COPY app.py models.py ./
+#21 DONE 0.0s
+
+#22 [vulnerabilities] exporting to image
+#22 exporting layers
+#22 exporting layers 1.0s done
+#22 exporting manifest sha256:054f6bcaaee91b6800a28a6c7d353f7000ebe79c7226510884f1b61809355756 done
+#22 exporting config sha256:76789526b8205ca30100680a76e86f96b318ae5254655321142725cc629752c0 done
+#22 exporting attestation manifest sha256:d384097a70e7901cdd3f452011f644a3fdd40d3e11627664091e6c5dbd43e973 done
+#22 exporting manifest list sha256:120c021912e27fb65bd8e1009159be272794bfd5d0a325067d7fa3eab5bcd28a done
+#22 naming to docker.io/library/eece435mohs2-vulnerabilities:latest done
+#22 unpacking to docker.io/library/eece435mohs2-vulnerabilities:latest
+#22 unpacking to docker.io/library/eece435mohs2-vulnerabilities:latest 1.1s done
+#22 DONE 2.2s
+
+#23 [assets] exporting to image
+#23 exporting layers 1.0s done
+#23 exporting manifest sha256:ee6e7b1298b36e00906cb4867562470e01922fd9b0efeb8e6821d870f2e51607 done
+#23 exporting config sha256:fe850675838768ce024f0e0e9d15bd7fcb9c75a520a68b28921c7f7b406de4b3 done
+#23 exporting attestation manifest sha256:bbcddea7410a8ebcdd87cda68cc5f5d510e82c9e5c32940d0d56658441947e4e done
+#23 exporting manifest list sha256:f6a77fa81256ceb6626768fe31f987f87b3a373ad22bc9fa44287e6605a466e3 done
+#23 naming to docker.io/library/eece435mohs2-assets:latest done
+#23 unpacking to docker.io/library/eece435mohs2-assets:latest 1.1s done
+#23 DONE 2.2s
+
+#24 [vulnerabilities] resolving provenance for metadata file
+#24 DONE 0.1s
+
+#25 [assets] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#17 [users 4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home service && mkdir /data && chown service /data
+#17 14.12 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#17 14.34 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#17 14.44 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#17 14.83 Downloading limits-5.8.0-py3-none-any.whl (60 kB)
+#17 14.97 Downloading deprecated-3.0.1-py3-none-any.whl (22 kB)
+#17 15.13 Downloading wrapt-2.5.2-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (248 kB)
+#17 15.40 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#17 15.73 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#17 15.82 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#17 15.96 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#17 16.12 Downloading sqlalchemy-2.1.9-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.6 MB)
+#17 21.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 850.5 kB/s  0:00:05
+#17 21.65 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#17 21.79 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#17 22.14 Installing collected packages: wrapt, typing-extensions, python-dotenv, PyJWT, pygments, packaging, ordered-set, mdurl, markupsafe, itsdangerous, click, blinker, bcrypt, werkzeug, sqlalchemy, markdown-it-py, jinja2, gunicorn, deprecated, rich, limits, Flask, Flask-SQLAlchemy, Flask-Limiter, Flask-JWT-Extended, Flask-Bcrypt
+#17 23.85 
+#17 23.85 Successfully installed Flask-3.1.3 Flask-Bcrypt-1.0.1 Flask-JWT-Extended-4.7.1 Flask-Limiter-3.12 Flask-SQLAlchemy-3.1.1 PyJWT-2.15.1 bcrypt-5.1.0 blinker-1.9.0 click-8.5.1 deprecated-3.0.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 limits-5.8.0 markdown-it-py-4.3.0 markupsafe-3.0.4 mdurl-0.1.2 ordered-set-4.1.0 packaging-26.4 pygments-2.21.0 python-dotenv-1.0.1 rich-13.9.4 sqlalchemy-2.1.9 typing-extensions-4.16.0 werkzeug-3.1.9 wrapt-2.5.2
+#17 23.86 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#17 23.86 
+#17 23.86 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#17 23.86 [notice] To update, run: pip install --upgrade pip
+#17 DONE 24.3s
+
+#26 [users 5/5] COPY app.py models.py ./
+#26 DONE 0.0s
+
+#27 [users] exporting to image
+#27 exporting layers
+#27 exporting layers 1.4s done
+#27 exporting manifest sha256:12c306d90c97311df3623b7707d34618beb17ddef25b068c676b59d04bcf14ef done
+#27 exporting config sha256:de99984f60ba0d670ee38e5de2c698f67e6c59414187ae92b7e5a413649355a2 done
+#27 exporting attestation manifest sha256:fcfb95f3bae9b31bea24290ce732ab9a31dbfc4120b16ef1f05f787e7c9540a6 done
+#27 exporting manifest list sha256:21b688d992c67723081f29468d1917125e174abbac817a707eceda899521c277 done
+#27 naming to docker.io/library/eece435mohs2-users:latest done
+#27 unpacking to docker.io/library/eece435mohs2-users:latest
+#27 unpacking to docker.io/library/eece435mohs2-users:latest 0.3s done
+#27 DONE 1.7s
+
+#28 [users] resolving provenance for metadata file
+#28 DONE 0.0s
+ Image eece435mohs2-assets Built 
+ Image eece435mohs2-users Built 
+ Image eece435mohs2-vulnerabilities Built 
