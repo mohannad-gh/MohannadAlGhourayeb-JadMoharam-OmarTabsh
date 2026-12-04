@@ -4,3 +4,6 @@ requests==2.32.3
 python-dotenv==1.0.1
 pytest==8.3.4
 Flask-JWT-Extended==4.7.1
+-r services/users/requirements.txt
+-r services/assets/requirements.txt
+-r services/vulnerabilities/requirements.txt

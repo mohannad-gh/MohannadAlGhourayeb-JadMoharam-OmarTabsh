@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import (
     JWTManager,
@@ -12,7 +14,7 @@ from flask_jwt_extended import (
     get_jwt_identity
 )
 from sqlalchemy import or_
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from models import db, User
 
@@ -25,6 +27,12 @@ load_dotenv()
 
 app = Flask(__name__)
 bcrypt = Bcrypt(app)
+limiter = Limiter(get_remote_address, app=app, storage_uri="memory://")
+
+
+@app.errorhandler(429)
+def login_limit(error):
+    return jsonify(message="Login rate limit exceeded"), 429
 
 app.config["JWT_SECRET_KEY"] = os.environ.get("JWT_SECRET_KEY")
 
@@ -33,10 +41,43 @@ if not app.config["JWT_SECRET_KEY"]:
 
 jwt = JWTManager(app)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///users.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///users.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
+
+@jwt.invalid_token_loader
+def invalid_token(reason):
+    return jsonify(message="Invalid authentication token"), 401
+
+
+@jwt.unauthorized_loader
+def missing_token(reason):
+    return jsonify(message="Authentication required"), 401
+
+
+@jwt.expired_token_loader
+def expired_token(header, payload):
+    return jsonify(message="Authentication token expired"), 401
+
+
+@app.errorhandler(OperationalError)
+def database_error(error):
+    import sqlite3
+    db.session.rollback()
+    code = getattr(error.orig, "sqlite_errorcode", 0) & 255
+    if str(error.orig).lower() in {"database is locked", "database table is locked"} or code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_CANTOPEN,
+                sqlite3.SQLITE_READONLY, sqlite3.SQLITE_IOERR, sqlite3.SQLITE_FULL):
+        return jsonify(message="Database temporarily unavailable"), 503
+    app.logger.exception("Database operation failed")
+    return jsonify(message="Internal server error"), 500
+
+
+@app.errorhandler(500)
+def internal_error(error):
+    db.session.rollback()
+    return jsonify(message="Internal server error"), 500
+
 
 with app.app_context():
     db.create_all()
@@ -145,6 +186,7 @@ def register_user():
 # ==========================================
 
 @app.route("/users/login", methods=["POST"])
+@limiter.limit(os.getenv("LOGIN_RATE_LIMIT", "20 per minute"))
 def login_user():
 
     data = request.get_json(silent=True)
@@ -429,7 +471,7 @@ def get_user_by_username(username):
             }), 403
 
     # Search for user by username
-    user = User.query.filter_by(username=username).first()
+    user = current_user if current_user.username == username else User.query.filter_by(username=username).first()
 
     if not user:
         return jsonify({

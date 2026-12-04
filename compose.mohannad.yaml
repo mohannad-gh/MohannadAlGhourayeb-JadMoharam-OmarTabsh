@@ -1,0 +1,24 @@
+services:
+  users:
+    build: ./services/users
+    ports: ["127.0.0.1:${USERS_PORT:-5001}:5001"]
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-20 per minute}
+    volumes: ["users-data:/data"]
+  assets:
+    build: ./services/assets
+    ports: ["127.0.0.1:${ASSETS_PORT:-5002}:5002"]
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+    volumes: ["assets-data:/data"]
+  vulnerabilities:
+    build: ./services/vulnerabilities
+    ports: ["127.0.0.1:${VULNERABILITIES_PORT:-5007}:5007"]
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+    volumes: ["vulnerabilities-data:/data"]
+volumes:
+  users-data:
+  assets-data:
+  vulnerabilities-data:
