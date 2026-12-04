@@ -36,18 +36,25 @@ def find(title_part):
     return found[0]
 
 
-def grab(title_part, name, crop=None, focus=True):
+def grab(title_part, name, crop=None, focus=True, place=None):
     handle, title = find(title_part)
+    if place:                                  # place=(x, y, width, height) in screen pixels
+        user32.ShowWindow(handle, 9)
+        user32.SetWindowPos(handle, 0, *place, 0x0004)
+        time.sleep(1.5)
     if focus:
         user32.ShowWindow(handle, 9)
         user32.SetForegroundWindow(handle)
-        time.sleep(0.7)
+    # Keep the window above every other window while the pixels are captured
+    user32.SetWindowPos(handle, -1, 0, 0, 0, 0, 0x0001 | 0x0002)      # HWND_TOPMOST, no move/size
+    time.sleep(0.8)
     left, top, right, bottom = window_rect(handle)
     if crop:                                   # crop=(dx0, dy0, dx1, dy1) inside the window
         left, top, right, bottom = left + crop[0], top + crop[1], left + crop[2], top + crop[3]
     path = SCREENSHOTS / f"{name}.png"
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
     ImageGrab.grab(bbox=(left, top, right, bottom), all_screens=True).save(path)
+    user32.SetWindowPos(handle, -2, 0, 0, 0, 0, 0x0001 | 0x0002)      # back to normal z-order
     print(f"{title} -> {path}")
     return path
 
@@ -57,5 +64,6 @@ if __name__ == "__main__":
     parser.add_argument("--title", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--crop", type=int, nargs=4)
+    parser.add_argument("--place", type=int, nargs=4, help="x y width height")
     args = parser.parse_args()
-    grab(args.title, args.name, args.crop)
+    grab(args.title, args.name, args.crop, place=args.place)

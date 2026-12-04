@@ -45,12 +45,13 @@ def main():
                                    stderr=subprocess.STDOUT)
         for raw in iter(process.stdout.readline, b""):
             line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
-            if line == "[[clear]]":                        # start a fresh screen for the next section
+            marker = line.strip()                          # cmd's echo leaves a trailing space before &&
+            if marker == "[[clear]]":                      # start a fresh screen for the next section
                 os.system("cls")
                 print(f"{prompt}   (continued)", flush=True)
                 continue
-            if line.startswith("[[snapshot:") and line.endswith("]]"):
-                request_snapshot(args.marker, line[11:-2])   # screenshot this section, then go on
+            if marker.startswith("[[snapshot:") and marker.endswith("]]"):
+                request_snapshot(args.marker, marker[11:-2])   # screenshot this section, then go on
                 continue
             print(line, flush=True)
             log.write(line + "\n")

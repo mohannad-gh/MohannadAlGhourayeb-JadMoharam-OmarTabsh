@@ -1,0 +1,16 @@
+C:\Users\User\omar435-baseline> python -m pytest tests/test_audit_logging.py -q --cov=services.audit_logging --cov-report=term-missing
+..............                                                                                                                               [100%]
+================================================================= tests coverage ==================================================================
+________________________________________________ coverage: platform win32, python 3.12.10-final-0 _________________________________________________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+services\audit_logging\__init__.py         0      0   100%
+services\audit_logging\app.py             23      1    96%   42
+services\audit_logging\models.py         111     10    91%   24, 44, 65, 86, 118, 126, 132-133, 138-139
+services\audit_logging\repository.py      61      0   100%
+services\audit_logging\routes.py          84      3    96%   103, 128-129
+--------------------------------------------------------------------
+TOTAL                                    279     14    95%
+14 passed in 3.11s
+[exit code 0]

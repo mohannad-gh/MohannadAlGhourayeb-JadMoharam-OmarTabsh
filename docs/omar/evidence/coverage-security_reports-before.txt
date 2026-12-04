@@ -1,0 +1,16 @@
+C:\Users\User\omar435-baseline> python -m pytest tests/test_security_reports.py -q --cov=services.security_reports --cov-report=term-missing
+......................                                                                                                                       [100%]
+================================================================= tests coverage ==================================================================
+________________________________________________ coverage: platform win32, python 3.12.10-final-0 _________________________________________________
+
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+services\security_reports\__init__.py             0      0   100%
+services\security_reports\app.py                 17      1    94%   37
+services\security_reports\data_sources.py        53     16    70%   52, 55-76
+services\security_reports\report_builder.py      62      2    97%   29, 39
+services\security_reports\routes.py              46      0   100%
+---------------------------------------------------------------------------
+TOTAL                                           178     19    89%
+22 passed in 0.71s
+[exit code 0]

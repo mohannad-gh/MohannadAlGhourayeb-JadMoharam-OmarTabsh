@@ -1,0 +1,20 @@
+C:\Users\User\omar435> python -m scripts.omar.demo_request GET http://127.0.0.1:15006/reports/threats --role auditor --keys total_threats,threats_by_severity,data_sources
+GET http://127.0.0.1:15006/reports/threats  (role: auditor; Authorization header not shown)
+HTTP 200 OK  Retry-After: -
+{
+  "status": "success",
+  "message": "Threat Report generated successfully",
+  "data": {
+    "total_threats": 2,
+    "threats_by_severity": {
+      "Low": 0,
+      "Medium": 0,
+      "High": 1,
+      "Critical": 1
+    },
+    "data_sources": [
+      "Threat Intelligence service: GET http://threat-intelligence:5004/threats"
+    ]
+  }
+}
+[exit code 0]

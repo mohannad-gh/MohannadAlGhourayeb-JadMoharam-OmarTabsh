@@ -1,0 +1,12 @@
+C:\Users\User\omar435> docker network inspect omar-sprint2-demo_omar-backend --format "{{range .Containers}}{{.Name}}  {{.IPv4Address}}{{println}}{{end}}" && docker compose -f compose.omar.yaml exec -T security-reports python -c "import socket; [print(n, '->', socket.gethostbyname(n)) for n in ('threat-intelligence', 'audit-logging', 'threat-feed')]"
+omar-sprint2-demo-audit-logging-1  172.19.0.3/16
+omar-sprint2-demo-grafana-1  172.19.0.5/16
+omar-sprint2-demo-threat-feed-1  172.19.0.2/16
+omar-sprint2-demo-threat-intelligence-1  172.19.0.6/16
+omar-sprint2-demo-prometheus-1  172.19.0.4/16
+omar-sprint2-demo-security-reports-1  172.19.0.7/16
+
+threat-intelligence -> 172.19.0.6
+audit-logging -> 172.19.0.3
+threat-feed -> 172.19.0.2
+[exit code 0]

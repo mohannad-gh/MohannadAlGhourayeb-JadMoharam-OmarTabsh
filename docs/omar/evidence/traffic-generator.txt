@@ -1,0 +1,9 @@
+C:\Users\User\omar435> python -m scripts.omar.monitoring_traffic --rounds 60 --pause 0.5
+Omar Tabsh - controlled traffic to the Audit Logging service: 390 requests in 60 rounds
+  HTTP 200: 180
+  HTTP 201: 60
+  HTTP 400: 15
+  HTTP 401: 15
+  HTTP 403: 60
+  HTTP 404: 60
+[exit code 0]

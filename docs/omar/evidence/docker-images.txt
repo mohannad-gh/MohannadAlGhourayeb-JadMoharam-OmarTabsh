@@ -1,0 +1,7 @@
+C:\Users\User\omar435> docker image ls --filter "reference=omar-sprint2/*" --format "table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.CreatedSince}}\t{{.Size}}"
+REPOSITORY                         TAG       IMAGE ID       CREATED          SIZE
+omar-sprint2/threat_intelligence   2.0       91237d7bd76d   8 seconds ago    191MB
+omar-sprint2/audit_logging         2.0       27f0f9e57f30   8 seconds ago    191MB
+omar-sprint2/security_reports      2.0       0582f09d4161   9 seconds ago    191MB
+omar-sprint2/demo-fixtures         2.0       75fadda2b900   15 seconds ago   185MB
+[exit code 0]

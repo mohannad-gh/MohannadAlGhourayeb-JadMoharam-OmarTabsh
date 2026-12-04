@@ -1,0 +1,16 @@
+C:\Users\User\omar435-baseline> python -m pytest tests/test_threat_intelligence.py -q --cov=services.threat_intelligence --cov-report=term-missing
+..........................                                                                                                                   [100%]
+================================================================= tests coverage ==================================================================
+________________________________________________ coverage: platform win32, python 3.12.10-final-0 _________________________________________________
+
+Name                                         Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------
+services\threat_intelligence\__init__.py         0      0   100%
+services\threat_intelligence\app.py             19      1    95%   37
+services\threat_intelligence\models.py         131      7    95%   48, 60, 74, 77, 111-112, 163
+services\threat_intelligence\repository.py      80      3    96%   73-76
+services\threat_intelligence\routes.py         112      5    96%   94-95, 128, 135, 158
+--------------------------------------------------------------------------
+TOTAL                                          342     16    95%
+26 passed in 2.58s
+[exit code 0]

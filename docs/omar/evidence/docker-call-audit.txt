@@ -1,0 +1,32 @@
+C:\Users\User\omar435> python -m scripts.omar.demo_request GET "http://127.0.0.1:15005/logs/search?action=THREAT_CREATED" --role auditor
+GET http://127.0.0.1:15005/logs/search?action=THREAT_CREATED  (role: auditor; Authorization header not shown)
+HTTP 200 OK  Retry-After: -
+{
+  "status": "success",
+  "message": "2 log record(s) matched the search",
+  "count": 2,
+  "filters": {
+    "action": "THREAT_CREATED"
+  },
+  "data": [
+    {
+      "log_id": 2,
+      "user_id": 1,
+      "action": "THREAT_CREATED",
+      "description": "Threat #2 added: IP Address '198.51.100.77' (severity Critical, source Omar Tabsh Docker demo)",
+      "timestamp": "2026-12-04 18:52:46",
+      "severity": "Information",
+      "related_service": "Threat Intelligence"
+    },
+    {
+      "log_id": 1,
+      "user_id": 1,
+      "action": "THREAT_CREATED",
+      "description": "Threat #1 added: Domain 'persistence-check.example' (severity High, source Omar Tabsh Docker demo)",
+      "timestamp": "2026-12-04 18:52:38",
+      "severity": "Information",
+      "related_service": "Threat Intelligence"
+    }
+  ]
+}
+[exit code 0]

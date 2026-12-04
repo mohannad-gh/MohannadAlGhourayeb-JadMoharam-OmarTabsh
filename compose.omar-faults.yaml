@@ -11,6 +11,7 @@
 
 services:
   threat-intelligence-fault:
+    init: true
     image: omar-sprint2/threat_intelligence:2.0
     environment:
       JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
@@ -25,6 +26,7 @@ services:
     profiles: [faults]
 
   audit-logging-fault:
+    init: true
     image: omar-sprint2/audit_logging:2.0
     environment:
       JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
@@ -38,6 +40,7 @@ services:
     profiles: [faults]
 
   security-reports-fault:
+    init: true
     image: omar-sprint2/security_reports:2.0
     environment:
       JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
@@ -51,6 +54,7 @@ services:
     profiles: [faults]
 
   fault-upstream:
+    init: true
     image: omar-sprint2/demo-fixtures:2.0
     command: ["python", "-m", "scripts.omar.fault_upstream"]
     networks: [omar-backend]

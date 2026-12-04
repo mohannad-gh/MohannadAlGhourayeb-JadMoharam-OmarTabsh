@@ -1,0 +1,6 @@
+C:\Users\User\omar435> python scripts/omar/sqlite_commit_experiment.py
+Omar Tabsh - SQLite commit experiment: 200 duplicate-check + insert operations per case
+3 connections per insert (Sprint I)          23.90 ms per insert
+1 connection per insert (Sprint II)          22.44 ms per insert
+1 connection + WAL, synchronous=NORMAL       27.10 ms per insert
+[exit code 0]

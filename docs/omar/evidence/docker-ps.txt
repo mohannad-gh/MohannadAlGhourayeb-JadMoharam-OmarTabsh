@@ -1,0 +1,9 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml ps --format "table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+SERVICE               IMAGE                                  STATUS                    PORTS
+audit-logging         omar-sprint2/audit_logging:2.0         Up 21 seconds (healthy)   127.0.0.1:15005->5005/tcp
+grafana               grafana/grafana:12.1.0                 Up 20 seconds             127.0.0.1:13000->3000/tcp
+prometheus            prom/prometheus:v3.5.0                 Up 21 seconds             127.0.0.1:19090->9090/tcp
+security-reports      omar-sprint2/security_reports:2.0      Up 10 seconds (healthy)   127.0.0.1:15006->5006/tcp
+threat-feed           omar-sprint2/demo-fixtures:2.0         Up 22 seconds             127.0.0.1:18080->8080/tcp
+threat-intelligence   omar-sprint2/threat_intelligence:2.0   Up 16 seconds (healthy)   127.0.0.1:15004->5004/tcp
+[exit code 0]
