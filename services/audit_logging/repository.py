@@ -10,7 +10,7 @@
 #     erase that user's audit trail, and
 #   - failed logins with an unknown username have no user (user_id is NULL).
 
-from datetime import datetime, timezone
+from datetime import date as calendar_date, datetime, timedelta, timezone
 
 from common.audit_events import LOG_SEVERITIES
 from common.database import connect
@@ -22,6 +22,7 @@ class AuditLogRepository:
 
     def __init__(self, db_path):
         self.db_path = db_path
+        self.on_created = None    # optional callback(record), used by the Sprint II metrics
 
     def _connect(self):
         return connect(self.db_path)
@@ -59,7 +60,10 @@ class AuditLogRepository:
                 "VALUES (?, ?, ?, ?, ?, ?)",
                 (entry["user_id"], entry["action"], entry["description"], timestamp,
                  entry["severity"], entry["related_service"])).lastrowid
-        return self.get_by_id(new_id)
+        record = self.get_by_id(new_id)
+        if self.on_created:
+            self.on_created(record)
+        return record
 
     def get_all(self):
         with self._connect() as conn:
@@ -85,16 +89,18 @@ class AuditLogRepository:
             if value is not None:
                 conditions.append(f"{column} = ?")
                 params.append(value)
-        # substr(timestamp, 1, 10) is the 'YYYY-MM-DD' part of the timestamp
+        # Sprint II optimization: compare the timestamp column with a half-open range instead of
+        # substr(timestamp, 1, 10). Timestamps are 'YYYY-MM-DD HH:MM:SS', so both select the same
+        # rows, but only the range form lets SQLite use idx_logs_timestamp instead of a full scan.
         if date:
-            conditions.append("substr(timestamp, 1, 10) = ?")
-            params.append(date)
+            conditions.append("timestamp >= ? AND timestamp < ?")
+            params.extend([f"{date} 00:00:00", f"{_next_day(date)} 00:00:00"])
         if date_from:
-            conditions.append("substr(timestamp, 1, 10) >= ?")
-            params.append(date_from)
+            conditions.append("timestamp >= ?")
+            params.append(f"{date_from} 00:00:00")
         if date_to:
-            conditions.append("substr(timestamp, 1, 10) <= ?")
-            params.append(date_to)
+            conditions.append("timestamp < ?")
+            params.append(f"{_next_day(date_to)} 00:00:00")
 
         query = "SELECT * FROM logs"
         if conditions:
@@ -108,3 +114,11 @@ class AuditLogRepository:
         with self._connect() as conn:
             deleted = conn.execute("DELETE FROM logs WHERE log_id = ?", (log_id,)).rowcount
         return deleted > 0
+
+    def count(self):
+        with self._connect() as conn:
+            return conn.execute("SELECT COUNT(*) FROM logs").fetchone()[0]
+
+
+def _next_day(day):
+    return (calendar_date.fromisoformat(day) + timedelta(days=1)).isoformat()

@@ -14,10 +14,19 @@ from common import config
 class DataSourceError(Exception):
     """A source service could not be reached or returned an unusable answer."""
 
-    def __init__(self, source_name, message, status_code):
+    def __init__(self, source_name, message, status_code, upstream_status=None):
         super().__init__(message)
         self.source_name = source_name
         self.status_code = status_code
+        self.upstream_status = upstream_status
+
+    @property
+    def is_dependency_failure(self):
+        """True when the upstream itself is unhealthy (used by the Sprint II circuit breaker).
+
+        A 4xx answer (e.g. 401/403) reflects the caller's request, not the upstream's health.
+        """
+        return self.upstream_status is None or self.upstream_status >= 500
 
 
 def extract_records(body):
@@ -42,8 +51,12 @@ def extract_records(body):
     return None
 
 
+DEFAULT_TIMEOUT_SECONDS = 3.0
+CONNECT_TIMEOUT_SECONDS = 1.0
+
+
 class ServiceClient:
-    def __init__(self, name, base_url, path, timeout=5):
+    def __init__(self, name, base_url, path, timeout=DEFAULT_TIMEOUT_SECONDS):
         self.name = name
         self.url = base_url.rstrip("/") + path
         self.timeout = timeout
@@ -52,9 +65,13 @@ class ServiceClient:
         return f"{self.name} service: GET {self.url}"
 
     def fetch_all(self, authorization_header):
+        # Sprint II: bounded (connect, read) timeouts so a hung upstream cannot hold the request
         try:
             response = requests.get(self.url, headers={"Authorization": authorization_header},
-                                    timeout=self.timeout)
+                                    timeout=(min(CONNECT_TIMEOUT_SECONDS, self.timeout), self.timeout))
+        except requests.Timeout:
+            raise DataSourceError(self.name, f"The {self.name} service did not answer within "
+                                             f"{self.timeout:g} seconds", 503)
         except requests.RequestException:
             raise DataSourceError(self.name, f"The {self.name} service is not reachable at {self.url}. "
                                              "Make sure it is running", 503)
@@ -67,7 +84,7 @@ class ServiceClient:
         if response.status_code != 200:
             detail = body.get("message") if isinstance(body, dict) else response.text[:200]
             raise DataSourceError(self.name, f"The {self.name} service answered HTTP "
-                                             f"{response.status_code}: {detail}", 502)
+                                             f"{response.status_code}: {detail}", 502, response.status_code)
 
         records = extract_records(body)
         if records is None:
@@ -87,10 +104,10 @@ SOURCES = {
 }
 
 
-def build_clients(url_overrides=None):
+def build_clients(url_overrides=None, timeout=DEFAULT_TIMEOUT_SECONDS):
     url_overrides = url_overrides or {}
     clients = {}
     for key, (display_name, service, path) in SOURCES.items():
         base_url = url_overrides.get(service) or config.service_url(service)
-        clients[key] = ServiceClient(display_name, base_url, path)
+        clients[key] = ServiceClient(display_name, base_url, path, timeout)
     return clients

@@ -1,0 +1,21 @@
+{
+  "feed": "Omar Mock Threat Feed",
+  "generated_at": "2026-12-04T12:00:00Z",
+  "notice": "Synthetic demonstration data only. IPs use documentation ranges (RFC 5737/3849), domains use the reserved .example TLD.",
+  "indicators": [
+    {"id": "MTF-001", "type": "ipv4", "value": "192.0.2.10", "confidence": 95, "description": "Synthetic C2 server used by the demo botnet"},
+    {"id": "MTF-002", "type": "ipv6", "value": "2001:DB8::10", "confidence": 72, "description": "Synthetic scanning host"},
+    {"id": "MTF-003", "type": "domain", "value": "Login-Portal-Update.example", "severity": "high", "description": "Synthetic phishing domain"},
+    {"id": "MTF-004", "type": "md5", "value": "D41D8CD98F00B204E9800998ECF8427E", "confidence": 45, "description": "Synthetic dropper hash"},
+    {"id": "MTF-005", "type": "sha256", "value": "a3f1c2d4e5b6a7980a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071", "confidence": 88, "description": "Synthetic ransomware payload <b>hash</b>"},
+    {"id": "MTF-006", "type": "yara", "value": "Demo_Ransom_Note_Strings", "confidence": 60, "description": "Synthetic YARA rule name"},
+    {"id": "MTF-007", "type": "ipv4", "value": "198.51.100.23", "confidence": 30, "description": "Synthetic low-confidence proxy"},
+    {"id": "MTF-008", "type": "ipv4", "value": "192.0.2.10", "confidence": 95, "description": "Duplicate of MTF-001 inside the same feed"},
+    {"id": "MTF-009", "type": "ipv4", "value": "999.1.1.1", "confidence": 80, "description": "Malformed address"},
+    {"id": "MTF-010", "type": "email", "value": "attacker@example", "confidence": 80, "description": "Unsupported indicator type"},
+    {"id": "MTF-011", "type": "domain", "confidence": 80, "description": "Missing value"},
+    {"id": "MTF-012", "type": "domain", "value": "bad-score.example", "confidence": 150, "description": "Confidence outside 0-100"},
+    {"id": "MTF-013", "type": "hostname", "value": "cdn-update-check.example", "confidence": 70, "description": "Synthetic watering-hole host\u0007 with a control character"},
+    "not an object"
+  ]
+}

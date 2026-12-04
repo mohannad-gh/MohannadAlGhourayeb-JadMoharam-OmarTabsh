@@ -1,13 +1,16 @@
 # Service 6 - Security Reports: REST API routes
 # Omar Tabsh - 202400798
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from flask import Blueprint, current_app, request
 
 from common.auth import require_roles
+from common.omar_errors import service_unavailable
 from common.responses import error, success
 from common.roles import ADMIN, AUDITOR
+from services.security_reports.circuit_breaker import CircuitOpenError
 from services.security_reports.data_sources import DataSourceError
 from services.security_reports.report_builder import ReportGenerator
 
@@ -18,22 +21,53 @@ reports_bp = Blueprint("reports", __name__)
 CAN_GENERATE = (ADMIN, AUDITOR)
 
 
+def _fetch(client, breaker, authorization):
+    if breaker is None:
+        return client.fetch_all(authorization)
+    return breaker.call(client.fetch_all, authorization)
+
+
 def _generate(title, source_keys, builder):
     """Fetch the records from every source, then compute the report."""
     clients = current_app.extensions["report_sources"]
+    breakers = current_app.extensions.get("report_breakers", {})
     authorization = request.headers.get("Authorization", "")
-    records = {}
+    jobs = [(clients[key], breakers.get(key)) for key in source_keys]
     try:
-        for key in source_keys:
-            records[key] = clients[key].fetch_all(authorization)
+        if len(jobs) == 1:
+            results = [_fetch(*jobs[0], authorization)]
+        else:
+            # Sprint II optimization: the sources are independent, so they are fetched
+            # concurrently. Results are read back in source order, so the first failing
+            # source (in that order) is the one reported, as in Sprint I.
+            with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+                futures = [pool.submit(_fetch, client, breaker, authorization) for client, breaker in jobs]
+                results = [future.result() for future in futures]
+    except CircuitOpenError as exc:
+        return service_unavailable(
+            f"Could not generate the {title}: the {exc.name} service is temporarily unavailable "
+            f"(circuit open, failing fast). Retry after {exc.retry_after} seconds",
+            exc.retry_after, {"source": exc.name, "circuit": "open"})
     except DataSourceError as exc:
-        return error(f"Could not generate the {title}: {exc}", exc.status_code,
-                     {"source": exc.source_name})
+        message = f"Could not generate the {title}: {exc}"
+        if exc.status_code == 503:
+            return service_unavailable(message, 10, {"source": exc.source_name})
+        return error(message, exc.status_code, {"source": exc.source_name})
 
-    report = builder(**records)
+    report = builder(**dict(zip(source_keys, results)))
     report["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     report["data_sources"] = [clients[key].describe() for key in source_keys]
     return success(report, f"{title} generated successfully")
+
+
+# Circuit Breaker Status (Sprint II) - route developed by Omar Tabsh
+@reports_bp.get("/reports/circuits")
+@require_roles(*CAN_GENERATE)
+def circuit_status():
+    clients = current_app.extensions["report_sources"]
+    breakers = current_app.extensions.get("report_breakers", {})
+    return success({key: {"service": clients[key].name, **breaker.snapshot()}
+                    for key, breaker in breakers.items()})
 
 
 # Generate Security Summary Report - route developed by Omar Tabsh
