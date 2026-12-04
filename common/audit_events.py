@@ -49,6 +49,7 @@ INCIDENT_NOTE_ADDED = "INCIDENT_NOTE_ADDED"            # Information
 THREAT_CREATED = "THREAT_CREATED"          # Information
 THREAT_UPDATED = "THREAT_UPDATED"          # Information
 THREAT_DELETED = "THREAT_DELETED"          # Warning
+THREAT_FEED_IMPORTED = "THREAT_FEED_IMPORTED"  # Information (Sprint II feed import)
 # Security Audit Logging (Omar Tabsh)
 LOG_DELETED = "LOG_DELETED"                # Warning
 # Vulnerability Management (Mohannad Al Ghourayeb)
