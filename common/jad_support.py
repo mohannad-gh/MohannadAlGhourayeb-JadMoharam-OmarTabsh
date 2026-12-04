@@ -74,7 +74,7 @@ class JadRepository:
 
     def all(self, sql, params=()):
         with self.connect() as conn:
-            return [dict(row) for row in conn.execute(sql, params).fetchall()]
+            return [dict(row) for row in conn.execute(sql, params)]
 
     def one(self, sql, params=(), missing='Resource not found'):
         rows = self.all(sql, params)
@@ -257,7 +257,13 @@ def install(app, blueprint, service_name, overrides=None):
 
     @app.errorhandler(sqlite3.OperationalError)
     def database_error(exc):
-        app.logger.warning('Database integration error: %s', exc)
-        return error('Database dependency unavailable; confirm the shared users/assets schema', 503)
+        code = getattr(exc, 'sqlite_errorcode', 0) & 255
+        unavailable = code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_CANTOPEN,
+                               sqlite3.SQLITE_IOERR, sqlite3.SQLITE_READONLY, sqlite3.SQLITE_FULL)
+        if unavailable or str(exc) in ('no such table: users', 'no such table: assets'):
+            app.logger.warning('Database dependency unavailable (%s)', code)
+            return error('Database dependency unavailable; retry when service is restored', 503)
+        app.logger.exception('Unexpected repository operation')
+        return error('Internal server error', 500)
 
     return app

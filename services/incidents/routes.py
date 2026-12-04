@@ -42,6 +42,15 @@ def all_incidents():
     return success(rows, count=len(rows))
 
 
+@bp.get('/incidents/analytics')
+@protect('admin', 'auditor')
+def analytics():
+    """Distribution for incident coordinators. Counts reflect a single database snapshot."""
+    rows = repo().all('SELECT severity, status, COUNT(*) AS count FROM incidents '
+                      'GROUP BY severity, status ORDER BY severity, status')
+    return success(rows, count=sum(row['count'] for row in rows))
+
+
 # Jad Moharam — Retrieve Specific Incident, including Investigation Notes
 @bp.get('/incidents/<int:incident_id>')
 @protect('admin', 'analyst', 'user', 'auditor')

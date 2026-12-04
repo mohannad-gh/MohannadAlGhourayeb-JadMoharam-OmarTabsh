@@ -55,14 +55,30 @@ def all_playbooks():
     return success(rows, count=len(rows))
 
 
+@bp.get('/playbooks/recommendations/<int:incident_id>')
+@protect('admin', 'analyst', 'auditor')
+def recommendations(incident_id):
+    from common.jad_support import incident_access
+    incident = repo().one('SELECT * FROM incidents WHERE incident_id=?', (incident_id,), 'Incident not found')
+    incident_access(incident)
+    rows = repo().all('SELECT playbook_id,name FROM playbooks WHERE incident_category=? AND severity=? '
+                      'ORDER BY playbook_id', (incident['category'], incident['severity']))
+    return success(rows, 'Exact category and severity matches', count=len(rows))
+
+
 # Jad Moharam — Retrieve Specific Playbook and Ordered Actions
 @bp.get('/playbooks/<int:playbook_id>')
 @protect('admin', 'analyst', 'auditor')
 def detail(playbook_id):
     row = playbook(playbook_id)
     actions = repo().all('SELECT * FROM response_actions WHERE playbook_id=? ORDER BY step_number', (playbook_id,))
+    by_action = {item['action_id']: item for item in actions}
     for item in actions:
-        item['history'] = repo().all('SELECT * FROM action_history WHERE action_id=? ORDER BY history_id', (item['action_id'],))
+        item['history'] = []
+    for event in repo().all('SELECT h.* FROM action_history h JOIN response_actions a ON a.action_id=h.action_id '
+                            'WHERE a.playbook_id=? ORDER BY h.history_id', (playbook_id,)):
+        if event['action_id'] in by_action:
+            by_action[event['action_id']]['history'].append(event)
     row['actions'] = actions
     row['progress'] = {'total': len(actions), 'completed': sum(a['status'] == 'Completed' for a in actions)}
     return success(row)

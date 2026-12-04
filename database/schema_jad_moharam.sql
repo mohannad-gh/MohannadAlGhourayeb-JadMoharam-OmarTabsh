@@ -60,4 +60,5 @@ CREATE INDEX IF NOT EXISTS idx_incidents_reporter ON incidents(reporter_id);
 CREATE INDEX IF NOT EXISTS idx_incidents_analyst ON incidents(assigned_analyst_id);
 CREATE INDEX IF NOT EXISTS idx_notes_incident ON investigation_notes(incident_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id);
+CREATE INDEX IF NOT EXISTS idx_notifications_severity ON notifications(severity, notification_id DESC);
 CREATE INDEX IF NOT EXISTS idx_history_action ON action_history(action_id);

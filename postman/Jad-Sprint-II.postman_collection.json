@@ -1,0 +1,800 @@
+{
+  "info": {
+    "name": "Jad Moharam Sprint II",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "incidents",
+      "item": [
+        {
+          "name": "incidents 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents}}/incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 400 returns 400\", () => pm.response.to.have.status(400));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "incidents 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{incidents}}/incidents/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 401 returns 401\", () => pm.response.to.have.status(401));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "incidents 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents}}/incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 403 returns 403\", () => pm.response.to.have.status(403));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "incidents 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{incidents}}/incidents/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 404 returns 404\", () => pm.response.to.have.status(404));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "incidents 500",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{incidents500}}/incidents/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 500 returns 500\", () => pm.response.to.have.status(500));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "incidents 503",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{incidents503}}/incidents/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"incidents 503 returns 503\", () => pm.response.to.have.status(503));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "item": [
+        {
+          "name": "notifications 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notifications}}/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 400 returns 400\", () => pm.response.to.have.status(400));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notifications}}/notifications/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 401 returns 401\", () => pm.response.to.have.status(401));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notifications}}/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 403 returns 403\", () => pm.response.to.have.status(403));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notifications}}/notifications/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 404 returns 404\", () => pm.response.to.have.status(404));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 500",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notifications500}}/notifications/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 500 returns 500\", () => pm.response.to.have.status(500));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 503",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notifications503}}/notifications/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"notifications 503 returns 503\", () => pm.response.to.have.status(503));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "playbooks",
+      "item": [
+        {
+          "name": "playbooks 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 400 returns 400\", () => pm.response.to.have.status(400));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{playbooks}}/playbooks/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 401 returns 401\", () => pm.response.to.have.status(401));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 403 returns 403\", () => pm.response.to.have.status(403));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 404 returns 404\", () => pm.response.to.have.status(404));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 500",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{playbooks500}}/playbooks/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 500 returns 500\", () => pm.response.to.have.status(500));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 503",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{playbooks503}}/playbooks/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"playbooks 503 returns 503\", () => pm.response.to.have.status(503));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enhancements",
+      "item": [
+        {
+          "name": "Create sample incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents}}/incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Suspicious email\",\"description\":\"Training fixture\",\"category\":\"Phishing\",\"severity\":\"High\",\"asset_id\":1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Create sample incident returns 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.collectionVariables.set('incident', pm.response.json().data.incident_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Severity and status counts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor}}"
+              }
+            ],
+            "url": "{{incidents}}/incidents/analytics"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Severity and status counts returns 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.test('High and Open group exists',()=>pm.expect(pm.response.json().data.some(g=>g.severity==='High' && g.status==='Open' && g.count>=1)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create first alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notifications}}/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\":3,\"title\":\"First alert\",\"message\":\"Review incident\",\"type\":\"Security Alert\",\"severity\":\"High\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Create first alert returns 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create second alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notifications}}/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\":3,\"title\":\"Second alert\",\"message\":\"Follow up\",\"type\":\"Security Alert\",\"severity\":\"High\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Create second alert returns 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Legacy inbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user}}"
+              }
+            ],
+            "url": "{{notifications}}/notifications/user/3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Legacy inbox returns 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Version 2 first page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user}}"
+              }
+            ],
+            "url": "{{notifications}}/v2/notifications/user/3?limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Version 2 first page returns 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.collectionVariables.set('before', pm.response.json().next_before);",
+                  "pm.test('One item and next cursor',()=>{pm.expect(pm.response.json().data.length).to.equal(1);pm.expect(pm.response.json().next_before).to.be.a('number')});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Version 2 next page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user}}"
+              }
+            ],
+            "url": "{{notifications}}/v2/notifications/user/3?limit=1&before={{before}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Version 2 next page returns 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.test('Older alert',()=>pm.expect(pm.response.json().data[0].notification_id).to.be.below(Number(pm.collectionVariables.get('before'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create matching playbook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Phishing response {{run_id}}\",\"description\":\"Triage reported email\",\"incident_category\":\"Phishing\",\"severity\":\"High\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Create matching playbook returns 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.collectionVariables.set('playbook',pm.response.json().data.playbook_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recommend exact matches",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks/recommendations/{{incident}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Recommend exact matches returns 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));",
+                  "pm.test('Created playbook is recommended',()=>pm.expect(pm.response.json().data.map(r=>r.playbook_id)).to.include(pm.collectionVariables.get('playbook')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee recommendation denied",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{user}}"
+              }
+            ],
+            "url": "{{playbooks}}/playbooks/recommendations/{{incident}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Employee recommendation denied returns 403\", () => pm.response.to.have.status(403));",
+                  "console.log(\"EVIDENCE \" + JSON.stringify({case: pm.info.requestName, method: pm.request.method, url: pm.variables.replaceIn(pm.request.url.toString()), input: pm.request.body ? pm.request.body.raw : null, code: pm.response.code, body: pm.response.json()}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

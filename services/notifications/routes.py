@@ -38,6 +38,33 @@ def by_user(user_id):
     return success(rows, 'Notifications retrieved' if rows else 'No notifications found', count=len(rows))
 
 
+@bp.get('/v2/notifications/user/<int:user_id>')
+@protect('admin', 'analyst', 'user', 'auditor')
+def by_user_v2(user_id):
+    """Keyset pagination. The existing unversioned collection retains its contract."""
+    personal_access({'user_id': user_id})
+    user(user_id, active=False)
+    args = request.args
+    if args.keys() - {'limit', 'before'} or any(len(args.getlist(k)) != 1 for k in args):
+        raise ApiError('Unknown or repeated pagination parameter')
+    values = {}
+    for key, maximum in [('limit', 100), ('before', 2**63-1)]:
+        raw = args.get(key)
+        if raw is not None:
+            if not raw.isascii() or not raw.isdigit() or len(raw) > 19 or not 1 <= int(raw) <= maximum:
+                raise ApiError(f'{key} must be between 1 and {maximum}')
+            values[key] = int(raw)
+    limit = values.get('limit', 25)
+    sql = 'SELECT * FROM notifications WHERE user_id=?'
+    params = [user_id]
+    if 'before' in values:
+        sql += ' AND notification_id<?'
+        params.append(values['before'])
+    rows = repo().all(sql + ' ORDER BY notification_id DESC LIMIT ?', [*params, limit+1])
+    page = rows[:limit]
+    return success(page, count=len(page), next_before=page[-1]['notification_id'] if len(rows) > limit else None)
+
+
 # Jad Moharam — Retrieve Specific Notification
 @bp.get('/notifications/<int:notification_id>')
 @protect('admin', 'analyst', 'user', 'auditor')

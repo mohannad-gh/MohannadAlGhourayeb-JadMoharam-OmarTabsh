@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/target
+**/.pybuilder
+**/.coverage*
+.env*
+submission
+docs
+**/*.db
+**/*.sqlite*
