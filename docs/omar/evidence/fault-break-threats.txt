@@ -1,0 +1,9 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml -f compose.omar-faults.yaml --profile faults run --rm db-fault break /threats/threat_intelligence.sqlite threats
+ Network omar-sprint2-demo_default Creating 
+ Network omar-sprint2-demo_default Creating 
+ Network omar-sprint2-demo_default Created 
+ Network omar-sprint2-demo_default Created 
+ Container omar-sprint2-demo-db-fault-run-0c5bad8d3a16 Creating 
+ Container omar-sprint2-demo-db-fault-run-0c5bad8d3a16 Created 
+Renamed threats -> threats_fault_fixture in /threats/threat_intelligence.sqlite
+[exit code 0]

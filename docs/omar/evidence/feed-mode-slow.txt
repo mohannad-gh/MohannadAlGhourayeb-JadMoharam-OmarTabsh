@@ -1,0 +1,3 @@
+C:\Users\User\omar435> python -m scripts.omar.feed_mode slow
+Mock threat feed mode -> {'mode': 'slow', 'requests': 3}
+[exit code 0]

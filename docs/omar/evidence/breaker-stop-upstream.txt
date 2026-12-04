@@ -1,0 +1,7 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml stop threat-intelligence && docker compose -f compose.omar.yaml ps -a threat-intelligence security-reports
+ Container omar-sprint2-demo-threat-intelligence-1 Stopping 
+ Container omar-sprint2-demo-threat-intelligence-1 Stopped 
+NAME                                      IMAGE                                  COMMAND                  SERVICE               CREATED          STATUS                                PORTS
+omar-sprint2-demo-security-reports-1      omar-sprint2/security_reports:2.0      "waitress-serve --li…"   security-reports      30 minutes ago   Up 30 minutes (healthy)               127.0.0.1:15006->5006/tcp
+omar-sprint2-demo-threat-intelligence-1   omar-sprint2/threat_intelligence:2.0   "waitress-serve --li…"   threat-intelligence   30 minutes ago   Exited (143) Less than a second ago   
+[exit code 0]

@@ -1,0 +1,9 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml -f compose.omar-faults.yaml --profile faults run --rm db-fault repair ... && docker compose -f compose.omar.yaml -f compose.omar-faults.yaml --profile faults run -d --name omar-lock-threats --rm db-fault lock /threats/threat_intelligence.sqlite 120 && docker logs omar-lock-threats
+ Container omar-sprint2-demo-db-fault-run-c77e488cd968 Creating 
+ Container omar-sprint2-demo-db-fault-run-c77e488cd968 Created 
+Restored threats in /threats/threat_intelligence.sqlite
+ Container omar-lock-threats Creating 
+ Container omar-lock-threats Created 
+1ca93cb0582e71f5429583ea60047442ab0df95bef609947bcaf8b4bff0561a7
+Exclusive lock held on /threats/threat_intelligence.sqlite for 120 s
+[exit code 0]
