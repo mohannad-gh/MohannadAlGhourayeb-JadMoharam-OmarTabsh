@@ -1,0 +1,16 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml -f compose.omar-faults.yaml --profile faults logs --tail 14 threat-intelligence-fault
+threat-intelligence-fault-1  |   File "/usr/local/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+threat-intelligence-fault-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+threat-intelligence-fault-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+threat-intelligence-fault-1  |   File "/app/common/auth.py", line 142, in wrapper
+threat-intelligence-fault-1  |     return view(*args, **kwargs)
+threat-intelligence-fault-1  |            ^^^^^^^^^^^^^^^^^^^^^
+threat-intelligence-fault-1  |   File "/app/services/threat_intelligence/routes.py", line 69, in get_all_threats
+threat-intelligence-fault-1  |     threats = _repository().get_all()
+threat-intelligence-fault-1  |               ^^^^^^^^^^^^^^^^^^^^^^^
+threat-intelligence-fault-1  |   File "/app/services/threat_intelligence/repository.py", line 110, in get_all
+threat-intelligence-fault-1  |     rows = conn.execute("SELECT * FROM threats ORDER BY threat_id").fetchall()
+threat-intelligence-fault-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+threat-intelligence-fault-1  | sqlite3.OperationalError: no such table: threats
+threat-intelligence-fault-1  | 2026-12-04 19:12:27,076 access.Threat Intelligence GET /threats -> 500 (7.0 ms)
+[exit code 0]

@@ -1,0 +1,6 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml stop threat-feed && docker compose -f compose.omar.yaml ps -a threat-feed
+ Container omar-sprint2-demo-threat-feed-1 Stopping 
+ Container omar-sprint2-demo-threat-feed-1 Stopped 
+NAME                              IMAGE                            COMMAND                  SERVICE       CREATED          STATUS                      PORTS
+omar-sprint2-demo-threat-feed-1   omar-sprint2/demo-fixtures:2.0   "python -m scripts.o…"   threat-feed   20 minutes ago   Exited (143) 1 second ago   
+[exit code 0]

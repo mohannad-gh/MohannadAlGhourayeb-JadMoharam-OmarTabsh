@@ -1,0 +1,5 @@
+C:\Users\User\omar435> docker compose -f compose.omar.yaml -f compose.omar-faults.yaml --profile faults run --rm db-fault break /audit/audit_logging.sqlite logs
+ Container omar-sprint2-demo-db-fault-run-99eb2eddd7ff Creating 
+ Container omar-sprint2-demo-db-fault-run-99eb2eddd7ff Created 
+Renamed logs -> logs_fault_fixture in /audit/audit_logging.sqlite
+[exit code 0]

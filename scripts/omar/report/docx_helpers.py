@@ -17,6 +17,32 @@ MAX_WIDTH_CM = 16.5
 MAX_HEIGHT_CM = 21.0
 
 
+CONSOLE_BACKGROUND = (12, 12, 12)
+TRIMMED = Path(__file__).resolve().parents[3] / "docs" / "omar" / "screenshots" / "_trimmed"
+
+
+def trim_console(path):
+    """For console screenshots only: drop the empty black rows below the last line of output.
+
+    The original screenshot is kept unchanged; a trimmed copy (same pixels, shorter) is placed in the report.
+    """
+    with Image.open(path) as image:
+        rgb = image.convert("RGB")
+        width, height = rgb.size
+        if rgb.getpixel((width // 2, height - 20)) != CONSOLE_BACKGROUND:
+            return path                                    # not a console window
+        pixels = rgb.load()
+        last = height - 8                                  # skip the window border
+        while last > 60 and all(pixels[x, last] == CONSOLE_BACKGROUND for x in range(8, width - 24, 4)):
+            last -= 1
+        if last > height - 40:
+            return path
+        TRIMMED.mkdir(parents=True, exist_ok=True)
+        target = TRIMMED / path.name
+        rgb.crop((0, 0, width, min(height, last + 24))).save(target)
+        return target
+
+
 class Report:
     def __init__(self, screenshots_dir):
         self.doc = Document()
@@ -68,6 +94,11 @@ class Report:
             run._r.append(element)
 
     def toc(self):
+        title = self.doc.add_paragraph()
+        run = title.add_run("Table of Contents")
+        run.bold = True
+        run.font.size = Pt(16)
+        run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
         paragraph = self.doc.add_paragraph()
         self._field(paragraph, 'TOC \\o "1-3" \\h \\z \\u')
         self.page_break()
@@ -157,6 +188,7 @@ class Report:
             return None
         if explanation:
             self.p(explanation).paragraph_format.keep_with_next = True
+        path = trim_console(path)
         with Image.open(path) as image:
             pixel_width, pixel_height = image.size
         width = width_cm or MAX_WIDTH_CM
