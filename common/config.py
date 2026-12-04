@@ -22,17 +22,32 @@ _DEV_SERVICE_KEY = "dev-only-service-key-change-me"
 DATABASE_PATH = os.environ.get(
     "DATABASE_PATH", os.path.join(BASE_DIR, "database", "security_system.db"))
 
+def secret(name, default=""):
+    """Read a secret from NAME_FILE (Docker/Compose secret file) or from the NAME variable.
+
+    Sprint II: containers receive secrets as files mounted at runtime (/run/secrets/...), so no
+    secret is ever baked into an image or written into the Compose file.
+    """
+    path = os.environ.get(f"{name}_FILE")
+    if path:
+        with open(path, encoding="utf-8") as handle:
+            return handle.read().strip()
+    return os.environ.get(name, default)
+
+
 # Authentication (tokens are issued by the Users and Identity Management service)
-JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", _DEV_JWT_SECRET)
+JWT_SECRET_KEY = secret("JWT_SECRET_KEY", _DEV_JWT_SECRET)
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRES_MINUTES = int(os.environ.get("JWT_EXPIRES_MINUTES", "60"))
 
 # Secret shared only between services. A service sends it in the X-Service-Key
 # header when it records an audit event, so normal users cannot forge logs.
-SERVICE_API_KEY = os.environ.get("SERVICE_API_KEY", _DEV_SERVICE_KEY)
+SERVICE_API_KEY = secret("SERVICE_API_KEY", _DEV_SERVICE_KEY)
 SERVICE_KEY_HEADER = "X-Service-Key"
 
 if JWT_SECRET_KEY == _DEV_JWT_SECRET or SERVICE_API_KEY == _DEV_SERVICE_KEY:
+    if os.environ.get("REQUIRE_SECRETS") == "1":     # set in the Sprint II containers
+        raise RuntimeError("JWT_SECRET_KEY and SERVICE_API_KEY must be supplied at runtime")
     logging.getLogger(__name__).warning(
         "Using development secrets. Create a .env file (see .env.example).")
 

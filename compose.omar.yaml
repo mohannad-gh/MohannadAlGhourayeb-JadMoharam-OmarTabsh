@@ -1,0 +1,120 @@
+# Omar Tabsh - Sprint II deployment of Services 4, 5 and 6 (dedicated demo project)
+#
+#   python -m scripts.omar.make_demo_secrets              # once: random secrets in deploy/omar/secrets/ (git-ignored)
+#   docker compose -f compose.omar.yaml up --build -d
+#   docker compose -f compose.omar.yaml ps
+#   docker compose -f compose.omar.yaml down              # add -v to delete the demo volumes
+#
+# Host ports (all bound to 127.0.0.1):
+#   15004 Threat Intelligence   15005 Audit Logging   15006 Security Reports
+#   18080 mock threat feed      19090 Prometheus      13000 Grafana dashboard
+# Containers reach each other by service name on the omar-backend network.
+
+name: omar-sprint2-demo
+
+x-secret-env: &secret-env
+  JWT_SECRET_KEY_FILE: /run/secrets/jwt_secret_key
+  SERVICE_API_KEY_FILE: /run/secrets/service_api_key
+
+services:
+  audit-logging:
+    build: {context: ., dockerfile: services/audit_logging/Dockerfile}
+    image: omar-sprint2/audit_logging:2.0
+    environment:
+      <<: *secret-env
+      METRICS_TOKEN_FILE: /run/secrets/metrics_token
+    secrets: [jwt_secret_key, service_api_key, metrics_token]
+    volumes: [audit-data:/data]
+    ports: ["127.0.0.1:15005:5005"]
+    networks: [omar-backend]
+    restart: unless-stopped
+
+  threat-intelligence:
+    build: {context: ., dockerfile: services/threat_intelligence/Dockerfile}
+    image: omar-sprint2/threat_intelligence:2.0
+    environment:
+      <<: *secret-env
+      LOGS_SERVICE_URL: http://audit-logging:5005
+      THREAT_FEED_URL: http://threat-feed:8080/feeds/indicators.json
+      THREAT_FEED_TIMEOUT: "3"
+    secrets: [jwt_secret_key, service_api_key]
+    volumes: [threat-data:/data]
+    ports: ["127.0.0.1:15004:5004"]
+    networks: [omar-backend]
+    depends_on:
+      audit-logging: {condition: service_healthy}
+      threat-feed: {condition: service_started}
+    restart: unless-stopped
+
+  security-reports:
+    build: {context: ., dockerfile: services/security_reports/Dockerfile}
+    image: omar-sprint2/security_reports:2.0
+    environment:
+      <<: *secret-env
+      LOGS_SERVICE_URL: http://audit-logging:5005
+      THREATS_SERVICE_URL: http://threat-intelligence:5004
+      # Users/Assets/Incidents/Vulnerabilities belong to teammates and are not part of this
+      # demo project; point these at their containers when the team stack is combined.
+      USERS_SERVICE_URL: http://users:5001
+      ASSETS_SERVICE_URL: http://assets:5002
+      INCIDENTS_SERVICE_URL: http://incidents:5003
+      VULNERABILITIES_SERVICE_URL: http://vulnerabilities:5007
+      REPORT_UPSTREAM_TIMEOUT: "2"
+      BREAKER_FAILURE_THRESHOLD: "3"
+      BREAKER_RESET_SECONDS: "20"
+    secrets: [jwt_secret_key, service_api_key]
+    ports: ["127.0.0.1:15006:5006"]
+    networks: [omar-backend]
+    depends_on:
+      audit-logging: {condition: service_healthy}
+      threat-intelligence: {condition: service_healthy}
+    restart: unless-stopped
+
+  # Demonstration-only external feed with synthetic indicators
+  threat-feed:
+    build: {context: ., dockerfile: scripts/omar/fixtures.Dockerfile}
+    image: omar-sprint2/demo-fixtures:2.0
+    ports: ["127.0.0.1:18080:8080"]
+    networks: [omar-backend]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    secrets: [metrics_token]
+    ports: ["127.0.0.1:19090:9090"]
+    networks: [omar-backend]
+    depends_on: [audit-logging]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_AUTH_ANONYMOUS_ENABLED: "true"          # read-only viewer access for the local demo
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/audit-logging.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana/data
+    secrets: [grafana_admin_password]
+    ports: ["127.0.0.1:13000:3000"]
+    networks: [omar-backend]
+    depends_on: [prometheus]
+
+networks:
+  omar-backend: {}
+
+volumes:
+  audit-data: {}
+  threat-data: {}
+  prometheus-data: {}
+  grafana-data: {}
+
+secrets:
+  jwt_secret_key: {file: ./deploy/omar/secrets/jwt_secret_key.txt}
+  service_api_key: {file: ./deploy/omar/secrets/service_api_key.txt}
+  metrics_token: {file: ./deploy/omar/secrets/metrics_token.txt}
+  grafana_admin_password: {file: ./deploy/omar/secrets/grafana_admin_password.txt}

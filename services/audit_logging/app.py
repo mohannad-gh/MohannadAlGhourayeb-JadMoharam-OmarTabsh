@@ -5,8 +5,6 @@
 # Start this service FIRST: every other service sends its audit events here.
 # Production (Docker):         waitress-serve --call services.audit_logging.app:create_app
 
-import os
-
 from flask import Flask
 
 from common import config
@@ -23,7 +21,7 @@ DEVELOPER = "Omar Tabsh"
 def create_app(overrides=None):
     app = Flask(__name__)
     app.config.update(SERVICE_NAME=LOGS_SERVICE, DATABASE_PATH=config.DATABASE_PATH,
-                      METRICS_TOKEN=os.environ.get("METRICS_TOKEN", ""), MAX_CONTENT_LENGTH=1_048_576)
+                      METRICS_TOKEN=config.secret("METRICS_TOKEN"), MAX_CONTENT_LENGTH=1_048_576)
     app.config.update(overrides or {})
 
     repository = AuditLogRepository(app.config["DATABASE_PATH"])
