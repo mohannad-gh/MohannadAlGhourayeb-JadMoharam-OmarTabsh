@@ -18,10 +18,20 @@ SECRETS = ROOT / "deploy" / "omar" / "secrets"
 def main():
     os.environ["JWT_SECRET_KEY_FILE"] = str(SECRETS / "jwt_secret_key.txt")
     os.environ["SERVICE_API_KEY_FILE"] = str(SECRETS / "service_api_key.txt")
+    import jwt
+    from common import config
     from common.auth import create_token   # imported after the secret files are selected
     roles = {"admin": 1, "analyst": 2, "user": 3, "auditor": 4}
-    values = [{"key": f"{role}_token", "value": create_token(user_id, f"demo_{role}", role, expires_minutes=120),
-               "type": "secret", "enabled": True} for role, user_id in roles.items()]
+    minutes = int(os.environ.get("DEMO_TOKEN_MINUTES", "120"))
+    values = []
+    for role, user_id in roles.items():
+        claims = jwt.decode(create_token(user_id, f"demo_{role}", role, expires_minutes=minutes),
+                            config.JWT_SECRET_KEY, algorithms=[config.JWT_ALGORITHM])
+        # A distinct "kid" header per role: Postman's secret scanner otherwise treats the identical
+        # JWT header segment of every token as one secret and replaces it inside the other tokens.
+        token = jwt.encode(claims, config.JWT_SECRET_KEY, algorithm=config.JWT_ALGORITHM,
+                           headers={"kid": f"omar-demo-{role}"})
+        values.append({"key": f"{role}_token", "value": token, "type": "secret", "enabled": True})
     values.append({"key": "metrics_token", "value": (SECRETS / "metrics_token.txt").read_text().strip(),
                    "type": "secret", "enabled": True})
     environment = {"name": "Omar Tabsh Sprint II - local Docker demo", "values": values,
